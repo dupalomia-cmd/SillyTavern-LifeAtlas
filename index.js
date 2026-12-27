@@ -3,6 +3,8 @@
   const host = document.createElement('div');
   host.id = 'lifeAtlasHost';
   document.body.append(host);
+  const cover=new URL('chestnut.png',import.meta.url);
+
   const root = host.attachShadow({ mode: 'open' }),
     ctx = () => window.SillyTavern?.getContext();
   const fields =
@@ -10,23 +12,75 @@
       ' ',
     );
   const sources = ['角色卡', '世界书', '最近聊天', '当前 Persona', '我的要求'];
-  const base = [0, 1, 2, 3, 6, 7, 8, 11, 12, 14, 15, 16, 17, 19, 20, 21, 23, 29, 30, 26, 27, 32];
-  const presets = [
-    ['现代人生', base, '现代写实，赋予人物具体的生活习惯。'],
-    ['久别重逢', [...base, 22, 24, 25], '曾经亲近，因某个现实选择失联，多年后重逢。'],
-    ['古风世家', [...base.filter((i) => i !== 3), 9, 10, 18, 23], '架空古代，重视家族、师承与礼制。'],
-    ['奇幻旅途', [...base, 4, 16, 18, 28], '奇幻大陆，天赋需要付出代价。'],
-    ['练习生时代', [...base, 10, 15, 16, 23], '娱乐圈，写出训练经历和一次落选的影响。'],
-    ['慢热日常', base, '用细小的生活选择和习惯建立亲近感，留出关系发展的空间。'],
-    ['职场搭档', [...base, 24, 25], '围绕互相需要又有工作分歧的合作关系，写清各自职责与交流方式。'],
-    ['公路旅人', base, '让现在的行程与某个尚未完成的目标有关，保留日常聊天的入口。'],
-    ['小城悬疑', [...base, 18], '从熟人社会的人情往来构建人物，保留一处不轻易向旁人解释的矛盾。'],
-    ['星际移民', [...base, 4], '着重写异地安居、语言与职业适应的细节，科技背景从简。'],
-    ['废土重建', base, '围绕日常分工、互助与信任的建立，避免灾难堆叠。'],
-    ['江湖行医', base, '围绕行医职责与地域见闻写人设，保留古风语感，不写治疗操作。'],
-    ['校园社团', [...base, 10, 24, 25], '从社团分工和共同兴趣建立关系，重视人物的表达习惯。'],
-    ['自由设定', [], ''],
+  const base = [0, 1, 2, 3, 6, 7, 8, 11, 12, 14, 15, 16, 17, 42, 23, 26, 27, 32];
+  const worlds = {
+    现实: [
+      '当代现实生活。依据地区、年龄和职业写可行的社会关系，避免超自然设定。',
+      ['国籍与故乡', '学历', '职业与收入', '阶层与经济'],
+      '社区归属 老城区 滨海新城 大学城 工业卫星城 高原县城 多文化移民区 乡镇社区 城郊结合部|居住安排 与家人同住 整租 合租 单位宿舍 校内宿舍 自有住房 长租公寓 双城生活|通勤方式 步行 骑车 拼车 城际铁路 公交地铁 驾车 居家办公 渡轮|收支安排 全额自理 家庭支持 半工半读 奖助金储蓄 负担房贷 按项目结算 固定薪资 兼职补贴|线上身份 仅熟人可见 兴趣博主 匿名创作者 论坛版主 游戏公会成员 公开职业账号 极少使用社交网络|生活圈 社区剧社 校友会 运动俱乐部 公益组织 读书小组 行业协会 同事小圈子 邻里商户',
+    ],
+    古风: [
+      '架空古代世俗社会，重乡贯、礼俗、门第与谋生。无默认修炼体系，不混用现代学历国籍。',
+      ['籍贯与乡里', '启蒙与学业', '行当与生计', '门第与家业'],
+      '字号与称谓 未取字 家中小名 同辈称字 自取别号 师长赐号 以排行相称 以官职相称|宗族位置 宗家长房 宗家次房 旁支 远支 出继 过继 族外寄居 别立门户|家中排行 独子女 长子女 居次 行三 行四 幼子女 最年长的孙辈|礼法处境 恪守家礼 被寄予厚望 深受族规约束 少受宗族干涉 家规宽松 宗族意见相左|仕途与营生 未入仕 科举备考 荫补入仕 幕府任事 掌柜 主理田产 宫中当差 游学在外|宅院与田产 祖宅 深巷小院 城外别庄 租居厢房 田庄 沿街铺面 水乡院落 族中共有',
+    ],
+    武侠: [
+      '世俗江湖。用门派、师徒、名声与人情往来组织身份，武学受体能和经历限制。',
+      ['籍贯与来路', '习武经历', '江湖营生', '家世与资财'],
+      '师门 独行无门 家学传承 镖局出身 剑派外门 山庄亲传 江湖散学 寺观俗家弟子 隐士门下|武学路数 轻灵剑法 刚猛拳法 绵柔掌力 听声辨位 迅捷身法 短兵近身 长兵防守 点穴擒拿|随身兵器 不携兵器 直剑 单刀 短棍 软鞭 长枪 双钩 铁扇|江湖名声 初出茅庐 地方小有名气 隐姓埋名 名声毁誉参半 以守信闻名 被错认身份 鲜有人知|人情债 无牵挂 欠救命之恩 代师赴约 受托护送 借居故友门下 寻找旧人 未归还信物|行走规矩 不问来历 不欺弱小 接托必达 避开官府 不轻易结盟 先礼后兵 从不留名',
+    ],
+    西幻: [
+      '西式奇幻。族群、领地与魔法各有规则，明确使用代价；允许完全不具备魔力的角色。',
+      ['故国与领地', '求学与师承', '职业与报酬', '家族地位'],
+      '领民身份 自由市民 边境移民 贵族家臣 封臣 商会成员 流亡者 外邦访客 林地居民|魔法亲和 无魔力 火焰 霜雪 风暴 大地 星光 潮汐 生命 暗影 幻象|信仰 无特定信仰 先祖崇拜 森林诸灵 黎明教会 旅人守护神 海洋女神 怀疑神迹 私人誓约|公会与组织 无所属 冒险者协会 法师议会 王室卫队 炼金工坊 商旅联盟 游侠团 修道院|随身遗物 旧徽章 裂纹水晶 古地图 银叶护符 家传短杖 失效法器 封蜡信函 旧钱币|天赋代价 精力消耗 受月相影响 依赖媒介 需要专注 短暂失声 消耗材料 有效距离很短 无超凡天赋',
+    ],
+    东方玄幻: [
+      '东方神话与异族共存的架空世界。围绕族源、神灵、异能和契约展开，不预设修仙境界。',
+      ['故土与族域', '传承方式', '身份与供养', '族中门望'],
+      '血脉源流 凡人血脉 灵兽后裔 山灵化形 海族旁支 先民遗裔 混血 异族收养 来历未明|本命神通 无天赋 观气 入梦 听风 驭水 感知残念 编织幻境 唤醒草木|神灵与祭祀 不事神明 家祀先祖 守护山神 奉祀河伯 祭月传统 敬畏土地 供奉族神|灵契 未结契 伴生灵兽 与器灵共生 守护古树 结盟山灵 世代盟誓 暂借神力|所属势力 山海散民 镇妖司 灵族长老会 王庭使团 地方祠庙 游方术士 隐世部族|禁忌 不可违誓 畏惧真名外泄 忌入故城 不可滥用神通 逢朔日失去灵力 不能离开水源太远 无特殊禁忌',
+    ],
+    修仙: [
+      '以修行、师承与道心为中心，境界、修为和功法须与所选世界书一致。没有依据时不跨境升级。',
+      ['出身与道场', '入道机缘', '宗门职司', '家世与修行资源'],
+      '灵根 单灵根 双灵根 三灵根 五行杂灵根 异雷灵根 冰灵根 风灵根 无灵根 灵根未测|修为境界 凡人 引气入体 炼气 筑基 金丹 元婴 化神 渡劫 境界不明|宗门身份 散修 杂役弟子 外门弟子 内门弟子 真传弟子 客卿 执事 宗门长老 世家子弟|修行方向 剑修 丹修 符修 阵修 法修 体修 医修 御兽 器修 音修|本命法器 尚未炼成 飞剑 丹炉 灵笔 阵盘 玉箫 铜镜 灵舟 古琴 护身铃|道心与瓶颈 求长生 心系故人 守护一方 执念未消 畏惧失败 功法残缺 灵气不足 道心稳固',
+    ],
+    星际: [
+      '跨星球文明，注明社会身份与技术条件，区分公民权、星际旅行权限和职业权限。',
+      ['母星与星域', '教育与训练', '岗位与薪酬', '家庭资源'],
+      '公民身份 行星居民 联邦公民 自治区居民 长期访客 轨道站出生 无固定星籍 舰队家属 外环移民|重力适应 母星标准重力 低重力适应 高重力适应 失重作业训练 需要辅助装备 尚在适应|所属舰队 民用商船 探索舰队 科研船团 救援船队 深空货运 独立航行者 驻站人员|星航资质 无执照 近轨驾驶 民用跃迁许可 深空领航 星图测绘 舰载机操控 机械维修 舱外作业|科技接口 无植入 外置终端 视网膜投影 触觉手套 神经接口 辅助义肢 个人智能助理|航行经历 从未离开母星 初次远航 定期往返外环 长期驻轨 冷眠后苏醒 参与移民计划 跨星系求学',
+    ],
+    ABO: [
+      '当代 ABO 架空社会。第一性别与第二性别独立。尊重个体意愿，不以第二性别推断个性、恋爱角色或关系状态。没有依据时不添加生理事件。',
+      ['国籍与故乡', '学历', '职业与收入', '阶层与经济'],
+      '第二性别 Alpha Beta Omega 尚未分化 分化未明|信息素气味 无明显气味 白茶 雪松 青柠 无花果 雨后青草 佛手柑 红茶 海盐 杏仁 蜂蜜 苦橙花 木质香|信息素强度 无 可忽略 清淡 中等 明显 波动较大 自控稳定|分化经历 尚未分化 常规分化 较早分化 延迟分化 分化过程平稳 无详细记录|第二性别公开度 主动公开 仅家人知情 仅信任对象知情 工作场合保密 不主动提及 只按需告知|气味感知 无明显感知 只能感知强烈气味 对特定气味敏感 正常分辨 容易受混杂气味干扰 感知细腻',
+    ],
+    末世: [
+      '灾后社会，重视日常资源、社区分工和生活秩序。除非世界书明确，不预设超能力或灾因。',
+      ['原居地与去向', '灾前教育', '现有分工', '家庭储备'],
+      '避难地 社区安置所 山间聚落 改造车站 地下居住区 移动营地 临时借宿 旧城公寓|队伍职责 物资登记 后勤协调 设备维护 温室照护 口述记录 地图整理 教学 独自生活|通行身份 常住居民 临时访客 流动商贩 登记志愿者 物资交换员 等待安置|个人物资 收音机 旧照片 修补工具 备用衣物 缝纫包 水壶 纸质地图 种子册|交换筹码 维修手艺 农作经验 教学能力 翻译服务 旧书资料 零件库存 乐器表演|重建愿望 修复旧居 重开学校 经营食堂 建立通信 找到亲友 开辟菜园 搭建图书角',
+    ],
+  };
+  const canonical = fields.slice();
+  fields.push(...Array.from({ length: 6 }, (_, i) => '世界专属' + i));
+  const worldKeys = Object.keys(worlds);
+  let current = '现实';
+  const specialIds = [43, 44, 45, 46, 47, 48];
+  const exotic = new Set(['西幻', '东方玄幻', '修仙', '星际']);
+  const historical = new Set(['古风', '武侠', '西幻', '东方玄幻', '修仙']);
+  const sections = [
+    ['身份与来历', [0, 1, 2, 3, 4, 10, 11]],
+    ['世界观专属', [...specialIds, 28]],
+    ['外貌与仪态', [5, 6, 41]],
+    ['家庭与成长', [9, 7, 8]],
+    ['经历与转折', [19, 20, 21, 29, 30, 42]],
+    ['性格与表达', [12, 13, 14, 33, 40, 17, 18]],
+    ['日常与能力', [26, 34, 15, 16, 35]],
+    ['社交与角色关系', [23, 36, 24, 25, 37]],
+    ['感情与恋爱', [22, 32, 38, 39]],
+    ['目标与补充', [27, 31]],
   ];
+  const sortedIds = sections.flatMap((s) => s[1]);
+  const available = (i) => (i !== 4 || exotic.has(current)) && (i !== 28 || current === '西幻');
   root.innerHTML = `<style>
 *{box-sizing:border-box}dialog{color:#e9e7dc;background:#121e23;border:1px solid #415557;border-radius:20px;padding:0;width:min(940px,96vw);max-width:96vw;height:90vh;height:90dvh;max-height:96dvh;font:15px/1.55 system-ui;text-align:left;color-scheme:dark;overscroll-behavior:contain}
 dialog::backdrop{background:#071014bf}header,nav,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{padding:16px 20px;background:radial-gradient(ellipse at top right,#355652,transparent 69%);justify-content:space-between}h2{margin:0;font: bold 25px Georgia,serif;letter-spacing:3px}small,p{color:#aec3bd;font-size:13px}small{letter-spacing:2px;color:#efcb8c}nav{position:sticky;top:0;z-index:1;background:#121e23;padding:8px 16px;border-bottom:1px solid #304248}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #3e5459;background:#1c2e34;border-radius:10px;padding:9px;max-width:100%;min-width:0}button{cursor:pointer;min-height:41px}button:hover,button.on,label:has(:checked){color:#aff1d5;border-color:#6fae9b;background:#234440}button:disabled{opacity:.5}button.go{background:#f1cf91;color:#1c282b;font-weight:bold;padding-inline:20px}textarea{width:100%;resize:vertical;display:block;margin:8px 0}section{padding:16px 20px 30px}h3{color:#edce97;font-size:16px;margin:20px 0 10px}label{display:flex;align-items:center;gap:5px;padding:8px;border-radius:10px;border:1px solid #35474c;cursor:pointer}input[type=checkbox]{accent-color:#92d5ba;width:16px;height:16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(131px,1fr));gap:6px}article{border-left:2px solid #678f86;padding:4px 0 8px 16px;margin-left:7px}article b:before{content:'◆';color:#efcb8c;margin-left:-24px;margin-right:12px}article b{flex:1}#msg{color:#f3d396;font-size:13px;overflow-wrap:anywhere}summary{cursor:pointer;padding:10px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere} @media(max-width:600px){section,nav{padding:10px}input,select,textarea{font-size:16px}nav button{flex:1;padding:6px}#msg{width:100%}}
@@ -59,9 +113,42 @@ article{border-color:#b08265}#fast{padding:9px;border-radius:14px}#decision butt
 #decision{padding:18px}#decision h3{margin-top:0}#msg{max-height:72px;overflow:auto}
 @media(max-width:530px){nav{gap:4px}nav button{font-size:14px;padding:6px 2px}#fast button{font-size:14px;padding:9px}#quick select{width:54%}}
 #limits{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px}#limits input{width:85px;margin-left:auto}#quick .rolls{margin:0 0 8px}#directBox input{display:block;width:100%;margin:6px 0}#testStatus{overflow-wrap:anywhere}#entries label{touch-action:manipulation}#entries{overscroll-behavior:contain}#entries input{width:22px;height:22px}#adultFields div{margin-top:6px}#quick .dice{padding:4px 8px;min-height:36px}#quick .pairs select{max-width:49%}#quick .pairs strong{font-size:13px}#quick .pairs input{width:100%}
-#gates{margin:12px 0}.unavailable{opacity:.45}#quick .pairs .inc{width:18px;flex:none;accent-color:#874534}#quick .pairs>div.off{opacity:.56}#quick .pairs input:not(.inc){min-width:0}#quick .pairs select{max-width:45%}#quick .dice{padding:3px 7px}.goal input{width:82px;padding:5px}.goal{padding:3px 5px;font-size:13px}.goal:has(input){color:inherit}#checklist{overflow-wrap:anywhere}#limits label{justify-content:space-between}</style><button id="orb" aria-label="打开人生图鉴" title="点击打开 · 拖动移位"><span>🌰</span>人生</button><dialog aria-label="人生图鉴"><header><div><small>CHESTNUT　 /　 06　 🧋</small><h2>🧸 人生图鉴</h2></div></header>
+#gates{margin:12px 0}.unavailable{opacity:.45}#quick .pairs .inc{width:18px;flex:none;accent-color:#874534}#quick .pairs>div.off{opacity:.56}#quick .pairs input:not(.inc){min-width:0}#quick .pairs select{max-width:45%}#quick .dice{padding:3px 7px}.goal input{width:82px;padding:5px}.goal{padding:3px 5px;font-size:13px}.goal:has(input){color:inherit}#checklist{overflow-wrap:anywhere}#limits label{justify-content:space-between}#fields h4{font-size:14px;letter-spacing:.08em;margin:16px 0 6px;color:#854532}#fields .grid{grid-template-columns:repeat(auto-fit,minmax(min(136px,100%),1fr))}#fields .grid label{min-height:42px}#fields .grid input{flex-shrink:0}#genreNote{font-size:14px;padding:10px 12px;border-left:3px solid #ae7652;background:#eddfcf}#preset{font-weight:bold;min-width:115px}#template{max-width:210px}#fields .grid label[hidden]{display:none!important}:host{--ink:#50382b;--paper:#efe1cc;--stitch:#b69574;--russet:#934a31;--moss:#52634b}
+dialog{background-color:var(--paper);background-image:radial-gradient(#9d673518 .7px,transparent .9px),radial-gradient(#fff8dc4a .7px,transparent 1px);background-size:5px 5px,7px 7px;color:var(--ink);border:2px solid #ae8061;box-shadow:0 14px 60px #25191066,inset 0 0 0 4px #fbf1de;border-radius:24px 19px 24px 21px;scrollbar-color:#be9677 #ecdbc4;scrollbar-width:thin}
+header{width:100%;aspect-ratio:3/1;min-height:114px;padding:0 0 0 6%;background:#e7c498 var(--cover) center/cover no-repeat;border-bottom:2px solid #b48963}
+header div{color:#673c23;transform:rotate(-2deg);text-shadow:0 1px #fff2d5}
+header h2{font:700 clamp(23px,4.5vw,48px)/1.3 'Kaiti SC','STKaiti','Songti SC',serif;letter-spacing:.14em;margin:.1em 0 .14em}
+header small{font:bold clamp(9px,1.4vw,14px)/1.3 Georgia,serif;letter-spacing:.2em;color:#824729}
+header em{display:block;font:600 clamp(10px,1.35vw,15px) 'Songti SC',serif;color:#75462d;letter-spacing:.16em}
+nav,#fast{background-color:#e4cfb3;background-image:repeating-linear-gradient(0deg,#bfa47e16 0 3px,transparent 3px 8px),repeating-linear-gradient(90deg,#ffffff22 0 3px,transparent 3px 8px);border:0;border-bottom:1px dashed var(--stitch)}
+nav{box-shadow:0 3px 10px #73533114}
+button,select,input,textarea,#quick input{border-radius:11px 9px 12px 10px;background:#f8eddb;color:#513729;border-color:#c8a988;accent-color:var(--moss)!important}
+button{box-shadow:0 2px 0 #b18d6b59;font-weight:500}
+button:active{transform:translateY(1px)}
+button.go,nav button.on{color:#fff1d4;background:#8b4a31;border:1px solid #804523;outline:1px dashed #eac9a793;outline-offset:-4px}
+nav button.on{background:#5c644b;border-color:#49563d}
+button:hover,label:has(:checked),#quick .pairs>div.filled{background:#dfd9be;color:#3d4936;border-color:#9c9d7d}
+#genreNote{border:1px dashed #ae9072;border-left:5px solid #a2603c;border-radius:5px 14px 12px 5px;background:#efd6b7}
+h3,#fields h4{font-family:'Songti SC',Georgia,serif;color:#7a422c;font-weight:700}
+h3{font-size:18px}
+#fields h4{display:flex;align-items:center;gap:10px;font-size:16px}
+#fields h4:after{content:'';flex:1;border-top:1px dashed var(--stitch)}
+details{background:#eddbc3;border:1px solid #c8a783;border-radius:14px 11px 16px 10px;box-shadow:0 2px 2px #6d432311}
+summary{padding-block:12px;color:#65422d}
+#quick details[open]{background:#f3e6d0}
+#quick details:nth-child(even) summary{color:#505e42}
+#quick .pairs>div{background:#ecdbc5;border:1px dashed #bc9c79}
+#deck button{background:#eddbbe;border:2px solid #cca77f;outline:1px dashed #b28762;outline-offset:-6px;padding:15px 12px}
+#deck button.on{background:#e3c6a3;outline-color:#a16b46}
+#deck [data-rank=SR]:first-line{color:#525e44}#deck [data-rank=SSR]:first-line{color:#943620}
+article{border-left:2px dashed #ad8561}
+#orb{background:#dcc195 var(--cover) 82% 18% / 500% auto no-repeat;border:2px solid #f6ddbd;box-shadow:0 3px 14px #42221255,0 0 0 1px #9b6643;overflow:hidden;color:#fff1d5;display:flex;align-items:flex-end;justify-content:center}
+#orb span{font:600 10px/15px system-ui;letter-spacing:1px;padding:0 7px 2px;background:#744127ec;border-radius:8px 8px 0 0;min-width:40px}
+#msg{color:#704022}
+@media(max-width:520px){header{padding-left:5%}header small{letter-spacing:.12em}header em{letter-spacing:.06em}nav button{font-size:13px}h3{font-size:16px}#quick .pairs>div{gap:4px}#quick .pairs select{font-size:14px}}
+</style><button id="orb" aria-label="打开人生图鉴" title="点击打开 · 拖动移位"><span>人生</span></button><dialog aria-label="人生图鉴"><header><div><small>LIFE ATLAS</small><h2>人生图鉴</h2><em>栗子小屋 · 秋冬篇</em></div></header>
 <nav><button>人生设定</button><button>人物档案</button><button>存档</button><button id="close" aria-label="关闭" style="flex:0 0 40px;margin-left:auto">×</button><span id="msg" role="status"></span></nav><div id="decision" hidden></div>
-<section><div class="row"><select id="preset" aria-label="模板"></select><button id="saveT">另存模板</button><button id="delT">删除自建模板</button></div>
+<section><div class="row"><strong>世界观</strong><select id="preset" aria-label="世界观"></select><select id="template" aria-label="个人模板"></select><button id="saveT">另存模板</button><button id="delT">删除自建模板</button></div><p id="genreNote"></p><p>切换世界观会暂存本页草稿，首次切换沿用姓名、年龄和性别。请重新确认角色卡和世界书。刷新前请保存重要档案。</p>
 <div class="row" style="justify-content:space-between;margin-top:16px"><h3>自定义人设</h3><button id="fill">🎲 随机补全</button><button id="resetQ">清空填写</button></div>
 <p>关闭整组或单项，可跳过随机与 AI 补写。关闭时暂存输入，重新开启可继续修改。最后以第 05 部分的输出清单为准。</p><div class="grid" id="gates"></div><div id="quick"></div>
 <h3>01　连接与取材</h3><div class="row">生成 API<select id="api"><option value="">当前酒馆连接</option></select><button id="sync">刷新列表</button></div><p>可选酒馆连接配置或独立 API。测试会发送一条短消息。所选资料会发给该连接，词条生成也使用它。聊天来自当前聊天窗口。</p><div id="directBox" hidden><input id="url" type="url" placeholder="服务商的 HTTPS 基址，含 /v1，或完整 chat/completions 地址"><input id="model" placeholder="模型 ID"><input id="token" type="password" autocomplete="off" placeholder="API Key（仅保留在本页，换地址会清空）"><p>仅直连可信服务。需服务端允许浏览器跨域。请先输入网址再填密钥。密钥不会写入存档。</p></div><div class="row"><button id="test">测试连接</button><span id="testStatus"></span></div><div class="row">参考角色<select id="char"><option value="">跟随当前角色</option></select></div><div class="row" id="sources"></div>
@@ -71,7 +158,7 @@ article{border-color:#b08265}#fast{padding:9px;border-radius:14px}#decision butt
 <p>每个选中的阶段只写一条简短经历。只想概述时，取消各阶段，改选「重要转折」。</p><div class="grid" id="epochs"></div>
 <div id="adultBox"><label><input id="adult" type="checkbox">18+ 亲密偏好 · 我确认涉及双方均已成年且自愿</label><div id="adultFields" hidden></div></div><h3>03　初始属性</h3><div class="row"><label><input type="checkbox" id="attr">使用属性</label><button id="roll">⚄ 随机分配</button></div><select id="mode"><option value="free">自由分配</option><option value="budget">限额分配 · 420 点</option><option value="talent">天赋加减点</option></select> <span id="balance"></span><p>属性与词条只影响生成，不写入人设。明确填写的内容优先。</p><div id="bars"></div>
 <h3>04　命运词条</h3><div class="row"><label><input type="checkbox" id="trait">使用词条</label><button id="deal">✧ 重抽未选卡</button><span id="picked"></span></div><div id="deck"></div><details><summary>添加自定义或 AI 词条</summary><div class="row"><input id="talName" placeholder="词条名称"><input id="talInfo" placeholder="具体影响"><select id="talStat"></select><input id="talDelta" type="number" min="-30" max="30" value="5"><button id="addTalent">加入卡池</button><button id="aiTalent">用已选资料生成三张</button></div><p>自定义加减点范围 −30 到 +30。点击卡片选用，保存模板可保留卡池。</p></details>
-<h3>05　选择生成项目</h3><div class="row"><button id="all">全选</button><button id="none">清空</button><span id="total"></span></div><p>每个项目独立输出。灰色项目需先在上方启用。未选项目不保留，包括已锁定的旧条目。自定义名称用逗号分开，同名合并。</p><div class="grid" id="fields"></div><details open><summary>实际输出清单</summary><p id="checklist"></p></details>
+<h3>05　选择生成项目</h3><div class="row"><button id="all">全选</button><button id="none">清空</button><span id="total"></span></div><p>每个项目独立输出。灰色项目需先在上方启用。未选项目不保留，包括已锁定的旧条目。自定义名称用逗号分开，同名合并。</p><div id="fields"></div><details open><summary>实际输出清单</summary><p id="checklist"></p></details>
 <textarea hidden id="custom" placeholder="例如：宠物，口头禅，随身物品"></textarea>
 <h3>06　撰写人设</h3><div class="row"><select id="path"><option value="all">整份生成</option><option value="step">逐阶段确认</option><option value="branch">每阶段三选一</option></select></div><details open><summary>逐项参考字数</summary><select id="sizePreset"><option value="">切换整套字数…</option><option value=".4">极简 · 40%</option><option value=".7">精炼 · 70%</option><option value="1">标准 · 100%</option><option value="1.5">细写 · 150%</option><option value="2">详尽 · 200%</option><option value="3">长篇 · 300%</option></select><div id="limits"></div><p>单项 1–3000 字，姓名、年龄等事实短答及手填固定值优先。模型实际字数可能有偏差。</p></details><p>分阶段或目标总长超过约 1800 字时会多次调用模型。每段确认后再写下一段，最后整理其他字段。生成中请勿切换聊天。</p><p>AI 使用上方选定的连接，选中资料会发给模型。全部取消参考即可让模型自由生成。新结果将替换未锁定的草稿。</p>
 <pre id="prompt"></pre><div class="row" id="fast"><button id="preview">预览条件</button><button class="go" id="run">✦ 生成人设</button></div></section>
@@ -100,7 +187,7 @@ article{border-color:#b08265}#fast{padding:9px;border-radius:14px}#decision butt
   }
   const s = checks('sources', sources),
     f = checks('fields', fields);
-  const groups = [
+  let groups = [
     [
       '🧸 身份与日常',
       [
@@ -436,6 +523,345 @@ article{border-color:#b08265}#fast{padding:9px;border-radius:14px}#decision butt
       '平时直率遇到喜欢的人会害羞 平时寡言私下爱分享 看似随和却很重视承诺 平时要强偶尔渴望被照顾 一贯理性但记得很多小细节 没有明显反差',
     ],
   );
+  const expanded = {
+    姓名: '由世界观取名',
+    性别: '男性 女性 未指定',
+    国籍与故乡:
+      '中国·苏州 中国·大连 澳大利亚·悉尼 挪威·卑尔根 泰国·清迈 葡萄牙·波尔图 埃及·亚历山大 南非·开普敦',
+    学历: '技校在读 大专 硕士在读 博士在读 职业培训 进修中',
+    职业与收入: '园艺师 古籍整理员 无线电工程师 景观设计师 插画师 桥梁工程师 摄影助理 导演助理 演出策划',
+    成长语言: '闽南语 俄语 葡萄牙语 阿拉伯语 意大利语 德语 手语',
+    身份补充: '轮值组长 研究助理 店主家属 初创团队成员 社群志愿者',
+    日常职责: '照看场地 分配物资 维护账册 记录口述史 筹备活动',
+    成长地域: '林区小城 山间盆地 湖畔聚落 温泉小镇 高地村落',
+    身高体重: '152cm 156cm 161cm 164cm 168cm 171cm 173cm 176cm 179cm 182cm 185cm 188cm 195cm',
+    发色: '檀黑 榛果棕 茶褐 金棕 古铜红 铁灰 冰川蓝 葡萄紫 竹青 玫瑰茶',
+    发型: '斜分披发 及耳短卷 发尾外翘 半束长发 低侧辫 层叠短发 中分长卷',
+    瞳色: '深琥珀 松针绿 雨灰 榛棕 钢蓝 褐绿 孔雀蓝 蓝紫',
+    眼型: '长圆眼 内眦微尖 平直细眼 眼头偏圆 双眼皮褶浅',
+    肤色: '浅蜜色 中性浅肤 红棕色 古铜色 暖金调',
+    身材: '腰背紧实 肩线平直 躯干短小 上身修长 骨架宽大 身形轻巧',
+    面部特征: '唇边小痣 眼下淡斑 笑纹明显 颧侧浅疤 眉心有痣',
+    穿衣风格: '轻便分层 自制衣装 宽松剪裁 同色套装 低调实用 注重面料',
+    外貌补充: '笑时微皱鼻子 晒后肤色不均 习惯偏头看人 指甲修得很短 手背有旧茧',
+    脸型: '窄长脸 短圆脸 梨形脸 下颌方正 颧弓平缓',
+    眉形: '细长远山眉 浓密剑眉 弧度柔和 眉尾略垂 眉间距窄',
+    鼻部: '山根平缓 鼻尖秀气 鼻梁宽直 鼻尖微垂 短鼻',
+    唇形: '唇线柔和 下唇略厚 唇峰尖锐 嘴角不对称 唇色偏淡',
+    发质: '天然小卷 发尾易翘 浓密硬挺 细软贴头 容易起静电',
+    姿态: '走路步幅大 常抱臂 思考时托腮 习惯侧身听人说话 动作干净利落',
+    辨识点: '下巴浅凹 右眉缺口 笑声低哑 左手惯用 见光眯眼',
+    常用配件: '布腰带 旧皮包 绳结发饰 铜扣 窄围巾 织花披肩',
+    日常表情: '常带好奇 眉间轻蹙 嘴角微抿 目光游移 眼神沉静',
+    穿衣配色: '米褐与青绿 灰紫与浅棕 墨色配赤金 雾蓝与象牙白 深绿配暖橙',
+    日常仪态: '迈步轻缓 举止拘谨 礼节周全 习惯小幅手势 落座端正',
+    性格: '天真烂漫 不拘小节 刀子嘴豆腐心 慢条斯理 不甘示弱 认死理 遇事先观察 喜怒分明 懒得解释 爱争辩 讲求实际 率性洒脱 温和坚定',
+    相处模式: '慢慢熟络 以行动示好 擅长主动找共同点 喜欢留白',
+    价值观: '追求安定 重视初心 敬重知识 珍视选择权 认同互惠',
+    说话习惯: '先称呼再开口 常留半句话 用词精确 偏好先安慰再分析 爱用夸张比拟',
+    弱点: '不擅长告别 害怕变化 自尊心强 过于念旧 不会分配精力',
+    秘密: '有个未公开的约定 悄悄攒钱 其实不想接班 另有笔名 隐藏真实来意',
+    对陌生人: '习惯先自我介绍 礼貌简短 偏爱聊眼前事 先记住对方称呼',
+    对熟人: '会讲冷笑话 喜欢分享食物 记得重要日子 愿意承认难处',
+    处理分歧: '寻找折中办法 把问题拆开讨论 请第三人协调 先明确双方底线',
+    紧张表现: '眨眼变快 反复清嗓 语速变快 捏手指',
+    表达在意: '帮忙收尾 关注休息 提前确认行程 留下喜欢的食物',
+    声线: '带气声 音色偏暖 尾音上扬 清脆干净 语调起伏小',
+    底线: '不拿外貌取笑 不翻旧账 不公开私人谈话 不允许擅作主张',
+    开心时: '主动邀人庆祝 立刻分享成果 眼睛发亮 记下当天的事',
+    生气时: '用敬语拉开距离 反复追问原因 避免目光接触 暂时不做决定',
+    低落时: '整理旧物 早睡 找熟悉的地方坐一会 给自己放假',
+    受委屈时: '先问是不是误会 暂时不愿说话 嘴上说没事 只向一个人倾诉',
+    社交边界: '不评价私人选择 保留独处时间 拒绝代为传话 不替别人做担保',
+    拒绝方式: '简短回绝 重复原话 不做多余解释 提议改期',
+    压力应对: '一件一件做完 降低短期目标 和信任的人核对事实 先恢复睡眠',
+    心动契机: '彼此配合默契 被认真维护 看见对方善待弱者 被尊重节奏',
+    择偶倾向: '欣赏守时守信 喜欢有好奇心 偏好善于倾听 希望彼此能独处',
+    心动表现: '见面前反复准备 记下随口提过的事 想分享好消息 说话时更温柔',
+    暧昧期态度: '先确认彼此是否单身 逐渐加深了解 不接受长期猜测 享受慢慢靠近',
+    主动程度: '愿意主动约见 等合适的时机 先问清对方感受 习惯给出选择',
+    确认关系的条件: '互相了解生活习惯 共同处理一次分歧 双方都能坦白需求 有稳定相处时间',
+    恋爱相处: '保留固定约会时间 喜欢临时惊喜 分享小目标 安静做各自的事',
+    表达爱意: '学对方喜欢的事 主动承担琐事 认真赞美 记住重要纪念日',
+    需要的回应: '坦白说明难处 愿意一起尝试 记得个人界限 有事提前说明',
+    吃醋时: '先分清事实与猜测 想单独聊聊 需要片刻独处 坦率请求关注',
+    安全感来源: '得到平等尊重 情绪被接纳 共同制定规则 双方都有选择权',
+    争执后的修复: '承认自己的部分 重申彼此期待 把分歧留到约好时间谈 约定下次做法',
+    恋爱中的弱点: '把沉默当拒绝 难开口说想念 不善处理异地 容易先妥协',
+    承诺观: '重视兑现细节 倾向小步试探 需要讨论现实条件 不承诺遥远未来',
+    分手后的态度: '保留必要联系 整理共同物品 避开共同场合 祝好但不再联系',
+    亲密关系观: '支持各自发展 重视日常分工 不急于定义关系 重视双方意愿',
+    恋爱中的反差: '平常健谈遇见喜欢的人会词穷 平时节俭约会很大方 外表严肃私下爱开玩笑 独处时更坦白',
+    家境: '家业复苏 勉强自给 依赖亲族 帮家人还账 依靠小本买卖',
+    家庭结构: '旁系亲属抚养 多子女大家庭 姐妹共同支撑家庭 父母长期在外',
+    父母职业: '木匠 药铺经营者 乐师 茶商 裁缝 私塾先生 渔户',
+    兄弟姐妹: '一兄一姐 一弟一妹 有同母手足 兄妹分开长大 由亲戚家的孩子作伴',
+    父母关系: '彼此扶持 见面很少 各有志向 共同打理家业',
+    家庭氛围: '重视手艺 长辈强势 不常谈感情 遇事共同商量',
+    童年环境: '渡口附近 深山林场 乡野村庄 边境小镇 商路沿线',
+    童年事件: '和长辈远行 在店里学徒 第一次离家求学 照看年幼亲人',
+    先天健康: '体力充沛 易受寒 嗅觉敏感 容易疲惫',
+    隐藏身份: '化名旅人 远方亲属 受托观察者 不公开的资助人',
+    主要照顾者: '年长的姐姐 叔父婶母 邻里长辈 师父',
+    教养方式: '以身作则 鼓励提问 讲究辈分 重视动手能力',
+    联络频率: '定期写信 逢年过节报平安 托人捎信 偶尔见面',
+    家庭资源: '祖传手艺 亲友协助 田地租息 共同经营 买卖分红',
+    家庭传统: '定期探亲 一起远行 春日踏青 祭祖扫墓',
+    家庭中的角色: '家中倾听者 负责记账 常年在外的孩子 被寄予厚望的人',
+    对家的感受: '牵挂但不常提 珍惜团聚 希望尽早独立 与家人逐渐和解',
+    喜好: '听雨 纸艺 游船 赏花 写游记 观星 拓印 看日出 下棋 围炉闲谈',
+    讨厌: '反复试探 居高临下 突然改计划 被人围观 刺鼻气味',
+    特长: '木雕 短诗 路线规划 摹写 编绳 草木辨识 手绘地图 模仿鸟鸣',
+    小习惯: '随手整理袖口 出门检查门窗 喜欢坐靠墙处 想事时转笔',
+    能力短板: '不擅长议价 容易记错人名 不会缝补 对数字迟钝',
+    作息: '天亮即起 傍晚最活跃 深夜容易清醒 忙时常忘记休息',
+    饮食习惯: '偏爱汤食 喜欢自己做饭 极少吃甜食 少量多餐',
+    花钱方式: '先存应急钱 喜欢买耐用物件 愿意请朋友吃饭 习惯讨价还价',
+    做事风格: '亲力亲为 先问清目标 边做边调整 遇到问题及时求助',
+    合作习惯: '先明确分工 偏好两人搭档 主动检查遗漏 尊重专业判断',
+    学习方式: '拜师跟学 口授记忆 反复操练 做错题笔记',
+    感情经历: '从未回应过追求 只认真喜欢过一个人 曾经短暂分开 一直把友情放在前面 尚未遇到心动的人',
+    人际关系: '认识很多同行 常与长辈往来 被邻里信任 更常与旧友往来',
+    相遇方式: '同路避雨 互借物品 受人引见 集市相遇 结伴寻路',
+    当前关系: '同路人 尚未见面 曾有误会 正在互相了解 彼此试探 旧识重逢',
+    生活现状: '寄住亲友家 临时借宿 回乡休整 筹备远行 初到新地方',
+    目标: '兑现承诺 学会独立 找到落脚点 积累经验 修复旧物',
+    眼前难题: '等待回信 计划被迫延期 旧友来访 去留难定',
+    日常场所: '树下小院 街口小铺 旧桥边 湖畔长椅 安静角落',
+    上一段关系的影响: '更愿意表达需要 重新重视友情 学会拒绝 不再急于开始下一段',
+    关系公开程度: '无须公开 彼此尚未商定 亲友知情 等待合适时机',
+    尚未说出口的话: '希望对方留下 想解释一次失约 想表示感谢 有个消息不知如何开口',
+    互动切入点: '共同照顾的动物 需要寻找的失物 一封迟到的信 两个人的共同任务',
+  };
+  const oldOptions = {
+    成长语言: '乡音 官话 边地双语 家传雅言 商旅通语 地方口音 师门用语',
+    身份补充: '记名弟子 商队随行 家中管事 暂居异乡 族中晚辈 师门长徒',
+    日常职责: '典籍整理 来客接待 教习后辈 驿路往返 货物清点 掌管库房',
+    发型: '高髻 低髻 双环髻 长发半绾 素簪束发 披发 低束马尾 乌纱束冠 发带束发 侧编长辫',
+    穿衣风格: '素色长衫 绣纹襦裙 窄袖劲装 轻纱外衫 锦缎礼服 朴素布衣 披风与长靴 宽袍大袖',
+    常用配件: '木簪 玉佩 绣囊 铜铃 发带 玉镯 折扇 腰牌 银钗 斗笠',
+    秘密: '师门旧约 悄悄存钱 另有化名 代人保管旧物 隐瞒来历',
+    家庭结构: '几代同堂 分家另居 旁系寄养 母族抚养 独立成户 宗族共居 师门抚养',
+    父母职业: '农户 商贾 医家 木匠 读书人 镖师 渔民 染坊主 官吏 织工',
+    童年环境: '水乡 古城 庄园 渡口 村落 山中小院 市井 地处边关',
+    童年事件: '入学堂 跟随长辈出行 第一次拜师 学习家传手艺 寄居亲族',
+    家庭传统: '节日家宴 祭祖 晒书 赏灯 踏青 教习晚辈 逢集赶市',
+    身份补充: '长房子女 家中管事 师门后辈 游学在外 族学旁听 寄居客人',
+    联络频率: '朝夕相见 家书往来 节庆团圆 极少联系 托人带话',
+    喜好: '弈棋 抚琴 品茶 游湖 赏灯 读杂记 观星 听曲 赏花 寻访旧迹',
+    特长: '骑术 书画 心算 记路 古琴 刺绣 算账 讲故事 制香 修补器物',
+    相遇方式: '渡口相识 避雨同坐 旧人引荐 同行赶路 听曲偶遇 集市相逢 借宿结识',
+    生活现状: '独居小院 居于族中 旅居客栈 在外游学 借居故人家 长途行旅',
+    日常场所: '茶楼 后院 集市 藏书楼 庭中回廊 客栈 渡口 古道',
+    目标: '学成归乡 独立门户 偿还旧债 经营小店 寻访师长 守住家业',
+    眼前难题: '归期将至 盘缠不足 家中催归 一封急信 受托办事',
+    感情经历: '未曾倾心 暗中倾慕 有过婚约 旧情未了 两情相悦过 有过多段情缘 情窦初开',
+    当前关系: '素未谋面 泛泛之交 同窗 同行 旧识 有婚约 互有好感 师门同辈 知己 伴侣 对手',
+    家庭资源: '薄田 族中资助 手艺传家 祖宅 商号 人情往来 田产铺面',
+  };
+  const vocab = {
+    现实: [
+      '高职进修 夜校培训 双学位在读',
+      '电台主持 社工 建筑助理 城市规划师',
+      '社区市集 创客空间 联合办公区',
+    ],
+    ABO: [
+      '跨区交流生 社区学院 专业研修',
+      '气味设计师 平权组织职员 无香空间设计师',
+      '无香咖啡馆 友好社区 无香图书馆',
+    ],
+    古风: [
+      '家学 私塾 书院 官学 师徒相授 随长辈识字 自学经史 未曾入学',
+      '商号账房 书生 刺绣师 县衙文书 茶肆掌柜 医馆学徒 画师 戏班乐师 游方郎中',
+      '茶肆 书院 府中花厅 驿馆 市舶码头',
+    ],
+    武侠: [
+      '自学拳谱 镖局学徒 师门秘传 游历切磋 家传武艺 隐居学剑',
+      '镖师 游侠 武馆教习 说书人 医馆郎中 铸剑师 船夫 茶棚掌柜',
+      '武馆 镖局 山庄 演武场 渡船',
+    ],
+    西幻: [
+      '骑士侍从训练 神殿教习 魔法学院 行会学徒 游吟传承 民间自学',
+      '游吟诗人 领主书记 抄经员 佣兵 工坊学徒 药草师 神殿侍者 宫廷乐师',
+      '酒馆 行会大厅 大教堂 精灵林地 城堡庭院',
+    ],
+    东方玄幻: [
+      '家传术法 族中祭司传授 遗迹启蒙 神祠习礼 山中修行 无传承',
+      '山神使者 守祠人 游方术士 驯灵师 卜者 巡山人 记史官',
+      '山神祠 古木下 灵兽集 雾中渡口',
+    ],
+    修仙: [
+      '凡间拜师 入门试炼 偶得残卷 家族引荐 灵根测验 自行悟道',
+      '丹房值守 药田看护 执法堂弟子 藏经阁执事 云游散修 铸器学徒 灵矿管事',
+      '宗门大殿 练剑坪 灵药谷 试炼塔 仙市',
+    ],
+    星际: [
+      '轨道学院 舰队训练营 星港学徒 远程教育 重力适应训练 星图学专修',
+      '星舰驾驶员 生态舱管理员 行星地质师 深空领航员 外交翻译 机甲检修师 货运调度',
+      '观测甲板 轨道电梯 星港 舰桥 水培舱',
+    ],
+    末世: [
+      '灾前中学 自学 生存技能互助班 临时学校 社区培训 经验传授',
+      '物资管理员 电工 旧物修理师 温室种植员 通信员 记录员 搬运工',
+      '物资交换处 临时教室 避难站 屋顶农园',
+    ],
+  };
+  const namesByWorld = {
+    现实: '林遥 陈沐 季淮 许澄 顾和 宋遥 苏晴 江晚 姜卓 陆安',
+    古风: '沈清禾 宋砚 裴行简 谢知微 秦素商 江怀瑾 梁令仪 崔南枝',
+    武侠: '燕归舟 苏凌川 叶停云 江不渡 迟照霜 褚鸣 潇远 顾随',
+    西幻: '艾琳娜 诺兰 维娅 塞缪尔 埃莉丝 莉亚 奥伦 洛伊德',
+    东方玄幻: '岚汐 商羽 玄澈 照野 弦月 青梧 霁明 九蘅',
+    修仙: '云疏白 沈问竹 江映雪 宋归尘 柳见微 洛长宁 清珩 祁望',
+    星际: '伊芙 洛安 林铎 维娜 沈序 卡因 诺亚 姜予星',
+    末世: '夏川 周宁 徐临 乔南 贺乔 尹冬 温柯 陈原',
+  };
+  const lands = {
+    古风: '江南水乡 北境边城 河西驿镇 京畿近郊 岭南山村 中州州府 东海渔乡 西南茶山',
+    武侠: '关外 南疆 蜀中 江南 东海岛屿 洛水河畔 塞北 边关小镇',
+    西幻: '北境王国 自由港 森林公国 南方群岛 西部边陲 山谷城邦 龙脊丘陵',
+    东方玄幻: '灵川 水镜泽 青丘 天池 云海诸岛 炎谷 九重山',
+    修仙: '凡间村镇 灵山 道观 海上仙岛 秘境 古城 仙门山脚 流动坊市',
+    星际: '核心星区 边缘行星 近地空间站 殖民卫星 远征舰队 环形居住带 漂流船团',
+    末世: '沿海撤离区 旧城中心 山区安置点 边境小镇 地下聚落 农业区',
+  };
+  function worldGroups(w) {
+    const old = historical.has(w),
+      west = w === '西幻',
+      space = w === '星际',
+      post = w === '末世',
+      east = old && !west;
+    const [edu, jobs, places] = vocab[w],
+      over = { ...(old ? oldOptions : {}), 姓名: namesByWorld[w] || namesByWorld.现实 };
+    const titles = { 国籍与故乡: fields[3], 学历: fields[10], 职业与收入: fields[11] };
+    if (lands[w])
+      Object.assign(over, { 国籍与故乡: lands[w], 学历: edu, 职业与收入: jobs, 日常场所: places });
+    else
+      Object.assign(over, {
+        学历: lookup('学历') + ' ' + edu,
+        职业与收入: lookup('职业与收入') + ' ' + jobs,
+        日常场所: lookup('日常场所') + ' ' + places,
+      });
+    function lookup(key) {
+      return sourceGroups.flatMap((g) => g[1]).find((t) => t[1] === key)[2];
+    }
+    if (old || space || post) over.成长地域 = lands[w];
+    if (old) {
+      Object.assign(over, {
+        日常职责: '巡查 看管典籍 接待来客 传递信件 经手账务 跟随师长 侍奉长辈',
+        家庭氛围: '家规森严 平和开明 重视长幼 注重传承 以和为贵 各自为生',
+        隐藏身份: '隐去本姓 流亡后裔 无 秘密门人 受托使者',
+        饮食习惯: '清粥小菜 随行干粮 喜食甜点 清淡少盐 偏爱热汤',
+        作息: '日出而起 入夜苦读 闻声即醒 随队轮值 午后小憩',
+        小习惯: '整理衣襟 随身带笔 收集落叶 晨起散步 记下见闻',
+        相处模式: '寡言慢热 礼数周全 热情待客 一见如故 先听后说',
+        对家人的态度: '尊敬长辈',
+        家境: '家道中落 勉强度日 衣食无忧 家有余财 富甲一方',
+        联络频率: '当面往来 家书传信 逢节相聚 极少联系',
+        压力应对: '闭门静思 寻友倾诉 写信自解 外出散心 埋头做事',
+        争执后的修复: '当面致歉 赠礼示好 写信说明 约定再谈',
+        安全感来源: '言出必行 遇事相商 彼此尊重 同行相伴',
+        童年事件: '初次远行 拜师学艺 帮家中做事 学会识字 随长辈迁居',
+      });
+      if (east)
+        Object.assign(over, {
+          特长: '骑射 书法 诗词 棋艺 绘画 篆刻 琴艺 刺绣 园艺 辨药 心算',
+          童年环境: '乡间田园 府邸 庵堂 山间小院 边地驿站 河畔市集',
+        });
+    }
+    if (w === '古风') {
+      titles.家境 = '门第';
+      over.家境 =
+        '寒门小户 寻常农户 书香门第 富商之家 簪缨世族 勋贵之家 官宦之家 军户 医家 清贫士族 皇亲宗室 没落世家';
+      titles.父母职业 = '父母行当';
+      titles.家庭资源 = '家产与人脉';
+    }
+    if (west)
+      Object.assign(over, {
+        种族: '人类 木精灵 高等精灵 半精灵 矮人 龙裔 兽人 妖精 半身人 人鱼 血族',
+        穿衣风格: '旅行斗篷 刺绣长裙 亚麻衬衣 学院法袍 骑装 皮革护甲 宫廷礼服',
+        发型: '长卷发 盘辫 短卷发 侧编发 低马尾 齐肩直发',
+        常用配件: '银扣 胸针 羽饰 皮革手套 皮质护腕 吊坠',
+        成长语言: '大陆通用语 精灵语 矮人语 古龙语 港口混合语 王都方言',
+        父母职业: '面包师 铁匠 骑士 磨坊主 商人 学者 领地管家',
+        家庭传统: '丰收庆典 冬季舞会 为旅人留灯 家徽传承 共同酿酒',
+        喜好: '听游吟诗 观星 马术 采集草药 舞会 制作面包',
+        教养方式: '行会带教 宫廷礼仪 自由放养 教会教导 家庭启蒙',
+        童年事件: '成为学徒 参加丰收祭 跟随商队 迁居城堡',
+      });
+    if (w === '修仙' || w === '东方玄幻') over.种族 = '人族 妖族 灵族 鬼修 器灵 草木精怪 神裔 半妖 龙族 狐族';
+    if (space)
+      Object.assign(over, {
+        种族: '人类 合成人 外星原生种 智能机械 仿生人 改造人',
+        身份补充: '见习舰员 远征随员 航线协调员 观测站代理',
+        成长语言: '星际通用语 地球语系 联邦标准语 外环方言 机器翻译辅助',
+        家庭结构: '跨星系家庭 舰队家庭 共育单位 单亲家庭 轨道站公社',
+        童年环境: '星舰育儿舱 海洋殖民地 轨道学校 人造重力城 太空港',
+        相遇方式: '同舰值守 轨道换乘 联合演练 通讯频道 航班延误',
+        生活现状: '长期驻舰 租住星港 返回母星 轨道城定居 星系间轮调',
+        穿衣风格: '舱内连体服 轻型外骨骼 学院制服 隔热外套 反光机能装',
+        父母职业: '领航员 空间站教师 星舰技师 星球生态学者 仓储主管',
+      });
+    if (post)
+      Object.assign(over, {
+        生活现状: '集体居住 临时安顿 寄宿农场 准备迁徙',
+        目标: '重建联络 寻找亲人 安定落脚 重启集市 修好居所',
+        家庭资源: '共享物资 旧居储备 社区配给 技术交换',
+        家境: '全靠配给 资源紧张 基本自足 有储备 经营物资站',
+        日常职责: '整理配给 传递消息 照料病弱 维修物件 教学识字',
+        相遇方式: '共同撤离 营地轮班 交换物资 重建学校',
+      });
+    const out = sourceGroups.map(([title, items]) => [
+      title,
+      items
+        .filter(([i]) => available(i))
+        .map(([i, n, opts]) => {
+          let words = over[n] || opts + ' ' + (expanded[n] || '');
+          if (old) {
+            words = words
+              .replaceAll('网络好友为主', '多为异地笔友')
+              .replaceAll('关掉消息通知', '闭门谢客')
+              .replaceAll('见面比发消息重要', '偏好见面胜过书信')
+              .replaceAll('不喜欢开会', '不喜集议')
+              .replaceAll('反复确认事实', '先听双方陈述')
+              .replaceAll('易晕车', '易晕船')
+              .replaceAll('合租', '同住')
+              .replaceAll('一头扎进工作', '埋头做事')
+              .replaceAll('晨跑', '晨练')
+              .replaceAll('突然来电', '突然来访')
+              .replaceAll('社区', '街坊')
+              .replaceAll('运动型', '矫健');
+          }
+          if (west) {
+            words = words
+              .replaceAll('玉佩', '家纹吊坠')
+              .replaceAll('家书', '书信')
+              .replaceAll('族中祭祖', '家族聚会')
+              .replaceAll('族学旁听', '城堡侍读')
+              .replaceAll('长房子女', '长房后代');
+          }
+          if (post && n === '成长语言') words += ' 营地混合语 本地手语';
+          if (w === 'ABO' && n === '相遇方式') words += ' 无香活动 同为志愿者 友好空间偶遇';
+          if (w === '星际' && n === '特长') words += ' 航道辨认 零重力运动 异星语言 舱室维护';
+          if (w === '修仙' && n === '特长') words += ' 辨灵草 画符箓 养灵兽';
+          if (w === '古风' && n === '穿衣风格') words += ' 圆领袍 对襟短衫 百褶裙 半臂衫';
+          if (w === '武侠' && n === '特长') words += ' 刀法 剑术 轻身步法 驯马';
+          if (w === '东方玄幻' && n === '特长') words += ' 古篆辨读 祭舞 卜辞解读';
+          if (west && n === '特长') words += ' 纹章学 古语翻译 骑士礼仪';
+
+          return [i, titles[n] || n, [...new Set(words.trim().split(/\s+/))].join(' ')];
+        }),
+    ]);
+    const special = worlds[w][2].split('|').map((r, j) => {
+      const [n, ...opts] = r.split(' ');
+      fields[43 + j] = n;
+      return [43 + j, n, opts.join(' ')];
+    });
+    out.splice(1, 0, ['✦ ' + w + '专属', special]);
+    return out;
+  }
+
+  const sourceGroups = groups;
   const lengths = fields.map((n, i) => [
     n,
     [
@@ -448,6 +874,7 @@ article{border-color:#b08265}#fast{padding:9px;border-radius:14px}#decision butt
   const slots = new Map(),
     gates = new Map();
   function permitted(i) {
+    if (!available(i)) return false;
     const entries = quick.filter((a) => a[0] === i);
     return !entries.length || entries.some((a) => included(a[2], a[4]));
   }
@@ -474,13 +901,19 @@ article{border-color:#b08265}#fast{padding:9px;border-radius:14px}#decision butt
     return out;
   }
   function order(i) {
-    return i === 29 ? 21.1 : i === 30 ? 21.2 : i === 31 ? 99 : i;
+    return sortedIds.indexOf(i);
   }
   function targetUI() {
     for (const [i, c] of f.entries()) {
       const ok = permitted(i);
       c.parentElement.classList.toggle('unavailable', !ok);
       c.disabled = !ok;
+    }
+    for (const [j, i] of stages.entries()) {
+      const l = $('epochs').children[j];
+      l.hidden = f[i].parentElement.hidden;
+      l.lastChild.textContent = range(i, +$('age').value);
+      l.firstChild.checked = f[i].checked;
     }
     const plan = targets(),
       active = new Set(plan.values());
@@ -570,16 +1003,30 @@ article{border-color:#b08265}#fast{padding:9px;border-radius:14px}#decision butt
         continue;
       if ([19, 20, 21, 29, 30].includes(i)) continue;
       let v = pick(opts.filter((x) => x !== input.value));
+      if (current === 'ABO') {
+        const second = quick.find((x) => x[2] === '第二性别')[1].value;
+        if (label === '分化经历')
+          v = second === '尚未分化' ? '尚未分化' : pick(opts.filter((x) => x !== '尚未分化'));
+        if (second === '尚未分化' && label === '信息素气味') v = '无明显气味';
+        if (label === '信息素强度' && quick.find((x) => x[2] === '信息素气味')[1].value === '无明显气味')
+          v = '无';
+      }
+      if (current === '西幻' && label === '天赋代价')
+        v =
+          quick.find((x) => x[2] === '魔法亲和')[1].value === '无魔力'
+            ? '无超凡天赋'
+            : pick(opts.filter((x) => x !== '无超凡天赋'));
       if (label === '发型' && v === '黑长直' && quick.find((x) => x[2] === '发色')[1].value !== '墨黑')
         v = '长直发';
       if (label === '父母职业' && quick.find((x) => x[2] === '家庭结构')[1].value === '单亲家庭')
-        v = pick(opts.slice(6));
+        v = pick(opts.filter((x) => !x.includes('与')));
       if (label === '性格')
         v = [
           v,
           pick(['容易想太多', '怕欠人情', '重承诺', '喜欢尝试新事物', '不轻易改主意', '在意评价']),
         ].join('、');
-      if (label === '家境' && $('attr').checked) v = opts[Math.min(4, Math.floor(values()[2] / 20))];
+      if (label === '家境' && $('attr').checked)
+        v = opts[Math.min(4, opts.length - 1, Math.floor(values()[2] / 20))];
       input.value = v;
       input.oninput();
     }
@@ -587,12 +1034,20 @@ article{border-color:#b08265}#fast{padding:9px;border-radius:14px}#decision butt
   }
 
   const quick = [];
-  groups.forEach(([title]) => {
-    const c = checks('gates', [title])[0];
-    c.checked = true;
-    c.setAttribute('aria-label', '启用' + title);
-    gates.set(title, c);
-  });
+  function mountQuick() {
+    $('quick').replaceChildren();
+    $('gates').replaceChildren();
+    quick.length = 0;
+    slots.clear();
+    gates.clear();
+    groups.forEach(([title]) => {
+      const c = checks('gates', [title])[0];
+      c.checked = true;
+      c.setAttribute('aria-label', '启用' + title);
+      gates.set(title, c);
+    });
+    setupQuickEvents();
+  }
   function syncToggles() {
     for (const [i, input, label, titleOpts, title] of quick) {
       const on = included(label, title),
@@ -603,86 +1058,88 @@ article{border-color:#b08265}#fast{padding:9px;border-radius:14px}#decision butt
     }
     for (const [j, [title]] of groups.entries()) $('quick').children[j].hidden = !gates.get(title).checked;
   }
-  for (const c of gates.values())
-    c.onchange = () => {
-      syncToggles();
-      refresh();
-    };
-
-  $('fill').onclick = () => {
-    for (const [title] of groups) rollGroup(title, false);
-    msg('已补全空白选项，可继续修改');
-  };
-
-  for (const [title, items] of groups) {
-    const box = document.createElement('details'),
-      summary = document.createElement('summary'),
-      grid = document.createElement('div');
-    summary.textContent = title;
-    grid.className = 'pairs';
-    box.open = !quick.length;
-    const actions = document.createElement('div');
-    actions.className = 'row rolls';
-    actions.append(
-      button('🎲 只补空白', () => rollGroup(title, false)),
-      button('整组重抽', () => rollGroup(title, true)),
-    );
-    box.append(summary, actions, grid);
-    $('quick').append(box);
-    for (const [i, label, words] of items) {
-      const wrap = document.createElement('div'),
-        name = document.createElement('strong'),
-        input = document.createElement('input');
-      name.textContent = label;
-      const toggle = document.createElement('input');
-      toggle.type = 'checkbox';
-      toggle.className = 'inc';
-      toggle.checked = true;
-      toggle.setAttribute('aria-label', '启用' + label);
-      slots.set(label, toggle);
-      toggle.onchange = () => {
+  function setupQuickEvents() {
+    for (const c of gates.values())
+      c.onchange = () => {
         syncToggles();
         refresh();
       };
-      wrap.append(toggle, name);
-      input.placeholder = '自定义输入，留空交给 AI';
-      input.setAttribute('aria-label', label);
-      const opts = words ? words.split(' ') : [];
-      if (opts.length) {
-        const sel = document.createElement('select');
-        sel.setAttribute('aria-label', label + '预设');
-        const multi = [12, 13, 14, 15, 16, 17].includes(i) || label === '面部特征';
-        sel.add(new Option(multi ? '逐项多选…' : '选择预设…', ''));
-        opts.forEach((x) => sel.add(new Option(x, x)));
-        sel.onchange = () => {
-          if (!sel.value) return;
-          input.value = multi
-            ? [...new Set([...input.value.split('、').filter(Boolean), sel.value])].join('、')
-            : sel.value;
-          sel.value = '';
-          input.dispatchEvent(new Event('input', { bubbles: true }));
-        };
-        const dice = button('⚄', () => {
-          input.value = pick(opts.filter((v) => v !== input.value));
-          input.oninput();
+
+    $('fill').onclick = () => {
+      for (const [title] of groups) rollGroup(title, false);
+      msg('已补全空白选项，可继续修改');
+    };
+
+    for (const [title, items] of groups) {
+      const box = document.createElement('details'),
+        summary = document.createElement('summary'),
+        grid = document.createElement('div');
+      summary.textContent = title;
+      grid.className = 'pairs';
+      box.open = !quick.length;
+      const actions = document.createElement('div');
+      actions.className = 'row rolls';
+      actions.append(
+        button('🎲 只补空白', () => rollGroup(title, false)),
+        button('整组重抽', () => rollGroup(title, true)),
+      );
+      box.append(summary, actions, grid);
+      $('quick').append(box);
+      for (const [i, label, words] of items) {
+        const wrap = document.createElement('div'),
+          name = document.createElement('strong'),
+          input = document.createElement('input');
+        name.textContent = label;
+        const toggle = document.createElement('input');
+        toggle.type = 'checkbox';
+        toggle.className = 'inc';
+        toggle.checked = true;
+        toggle.setAttribute('aria-label', '启用' + label);
+        slots.set(label, toggle);
+        toggle.onchange = () => {
+          syncToggles();
           refresh();
-        });
-        dice.className = 'dice';
-        dice.title = '随机' + label;
-        dice.setAttribute('aria-label', '随机' + label);
-        wrap.append(sel, dice);
+        };
+        wrap.append(toggle, name);
+        input.placeholder = '自定义输入，留空交给 AI';
+        input.setAttribute('aria-label', label);
+        const opts = words ? words.split(' ') : [];
+        if (opts.length) {
+          const sel = document.createElement('select');
+          sel.setAttribute('aria-label', label + '预设');
+          const multi = [12, 13, 14, 15, 16, 17].includes(i) || label === '面部特征';
+          sel.add(new Option(multi ? '逐项多选…' : '选择预设…', ''));
+          opts.forEach((x) => sel.add(new Option(x, x)));
+          sel.onchange = () => {
+            if (!sel.value) return;
+            input.value = multi
+              ? [...new Set([...input.value.split('、').filter(Boolean), sel.value])].join('、')
+              : sel.value;
+            sel.value = '';
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+          };
+          const dice = button('⚄', () => {
+            input.value = pick(opts.filter((v) => v !== input.value));
+            input.oninput();
+            refresh();
+          });
+          dice.className = 'dice';
+          dice.title = '随机' + label;
+          dice.setAttribute('aria-label', '随机' + label);
+          wrap.append(sel, dice);
+        }
+        input.oninput = () => {
+          if (input.value.trim()) f[i].checked = true;
+          wrap.classList.toggle('filled', !!input.value.trim());
+          summary.textContent =
+            title +
+            ' · 已填 ' +
+            [...grid.querySelectorAll('input:not(.inc)')].filter((x) => x.value.trim()).length;
+        };
+        wrap.append(input);
+        grid.append(wrap);
+        quick.push([i, input, label, opts, title]);
       }
-      input.oninput = () => {
-        if (input.value.trim()) f[i].checked = true;
-        wrap.classList.toggle('filled', !!input.value.trim());
-        summary.textContent =
-          title +
-          ' · 已填 ' +
-          [...grid.querySelectorAll('input:not(.inc)')].filter((x) => x.value.trim()).length;
-      };
-      wrap.append(input);
-      grid.append(wrap);
-      quick.push([i, input, label, opts, title]);
     }
   }
   function setQuick(values = {}) {
@@ -819,15 +1276,46 @@ article{border-color:#b08265}#fast{padding:9px;border-radius:14px}#decision butt
   ];
   pool.push(...extras);
 
+  const sceneCards = {
+    现实: '巷口熟人/总能从邻里听到实用的小消息|空闲一小时/会给日常安排留出一段不被打扰的时间|社区常客/总能在住处附近找到志同道合的人|末班地铁/习惯给自己留好第二条回家路线',
+    古风: '善辨家徽/能从器物纹样认出主人家的来历|尺牍传情/寥寥几笔便能把难言之事写清|家学渊源/能读懂罕见的旧籍批注|灯市旧约/还记得与旧友相约的那场灯会',
+    武侠: '过耳识步/熟人尚未进门已听出脚步|驿路熟客/记得商道沿线各处落脚点|一诺千金/江湖中有人愿为其信誉作保|归还信物/还欠一场多年未赴的约',
+    西幻: '精灵旧调/会哼一段森林里的古老曲调|行会人脉/在陌生城镇也能找到可信的行会向导|古文字学徒/认得遗迹里部分铭文|边境来信/一封异国来信让其考虑远行',
+    东方玄幻:
+      '山川记忆/听过许多关于山泽的古老传闻|祝辞传人/记得族中即将失传的祝辞|识灵纹/善于区分不同族群留下的纹记|祠前旧愿/牵挂着曾在神祠许下的承诺',
+    修仙: '识百草/熟悉许多灵草的生长环境|心境澄明/静坐时更容易专注入定|悟性通透/能用日常琐事领会功法要义|未解残卷/保留着一卷尚未读懂的古籍',
+    星际: '舷窗观测员/习惯从舷窗识别航行方位|重力适应/很快熟悉不同舱段的重力变化|星港通/能分清多种外环口音|延时来信/仍在等来自遥远星域的回音',
+    末世: '物尽其用/擅长将旧物改作他用|营地调解人/会让不同家庭一起商量分配方案|修复能手/能让一些损坏的生活用品重新派上用场|旧城通讯录/保管着一份过去社区的联络记录',
+    ABO: '无香小屋/喜欢把私人空间布置成无香环境|礼貌距离/会先询问对方是否介意特定气味|平等倡议者/不以第二性别预设别人的能力|气味日记/习惯记录让自己舒适或不适的环境气味',
+  };
+  function extendScenePool() {
+    for (const [i, line] of sceneCards[current].split('|').entries()) {
+      const [title, note] = line.split('/');
+      if (!pool.some((x) => x[1] === title))
+        pool.push([['N', 'R', 'SR', '特殊'][i], title, note, [1, 6, 4, 3][i], [2, 4, 8, 3][i]]);
+    }
+  }
+  function fitsCard(i) {
+    return !(
+      historical.has(current) &&
+      /拍照|票根|半价门票|错过的车|顺风车|消息|单曲循环|镜头|编辑|来电|停更|车站|短信|打字/.test(
+        pool[i].slice(1, 3).join(''),
+      )
+    );
+  }
   function deal() {
     hand = [...chosen];
     while (hand.length < 6) {
       const r = Math.random(),
         rank = r < 0.05 ? 'SSR' : r < 0.2 ? 'SR' : r < 0.55 ? 'R' : r < 0.9 ? 'N' : '特殊';
-      const left = pool.map((_, i) => i).filter((i) => !hand.includes(i)),
+      const left = pool.map((_, i) => i).filter((i) => !hand.includes(i) && fitsCard(i)),
         same = left.filter((i) => pool[i][0] === rank);
       hand.push(pick(same.length ? same : left));
     }
+    const special = pool
+      .map((x, i) => (sceneCards[current].includes(x[1] + '/') ? i : -1))
+      .filter((i) => i >= 0);
+    if (special.length && !hand.some((i) => special.includes(i))) hand[hand.length - 1] = pick(special);
     paint();
     $('prompt').textContent = '';
   }
@@ -877,7 +1365,8 @@ article{border-color:#b08265}#fast{padding:9px;border-radius:14px}#decision butt
   });
   function game() {
     return {
-      version: 6,
+      version: 7,
+      world: current,
       offGroups: [...gates].filter(([k, v]) => !v.checked).map((x) => x[0]),
       offSlots: [...slots].filter(([k, v]) => !v.checked).map((x) => x[0]),
       limits: lengths.map((_, i) => $('len' + i).value),
@@ -909,7 +1398,11 @@ article{border-color:#b08265}#fast{padding:9px;border-radius:14px}#decision butt
     gates.forEach((c, title) => (c.checked = !g?.offGroups?.includes(title)));
     slots.forEach((c, key) => (c.checked = !g?.offSlots?.includes(key)));
     syncToggles();
-    lengths.forEach(([, v], i) => ($('len' + i).value = (g?.version >= 6 && g.limits?.[i]) || v));
+    lengths.forEach(
+      ([, v], i) =>
+        ($('len' + i).value =
+          (g?.version >= 6 && g.limits?.[g.version === 6 && i === fields.length ? 43 : i]) || v),
+    );
     $('len31').value = g?.customLen || 100;
     if (g?.pool && !g.version) {
       const fix = (i) => (i < 16 ? i : i + bonusPool.length);
@@ -937,6 +1430,7 @@ article{border-color:#b08265}#fast{padding:9px;border-radius:14px}#decision butt
     $('custom').value = g?.custom || '';
     pool.splice(originalPool);
     if (g?.pool) pool.push(...g.pool.slice(originalPool));
+    extendScenePool();
     $('mode').value = g?.mode || 'free';
     $('path').value = g?.path || 'all';
     $('age').value = g?.age ?? 23;
@@ -978,7 +1472,6 @@ article{border-color:#b08265}#fast{padding:9px;border-radius:14px}#decision butt
     return fields[i] + '（' + starts[k] + '–' + Math.min(age, (starts[k + 1] ?? Infinity) - 1) + '岁）';
   }
 
-  stages.forEach((i) => $('epochs').append(f[i].parentElement));
   function refresh() {
     adultUI();
     score();
@@ -1007,6 +1500,7 @@ article{border-color:#b08265}#fast{padding:9px;border-radius:14px}#decision butt
     };
   host.style.cssText =
     'display:block!important;position:fixed!important;inset:0!important;z-index:2147483646!important;pointer-events:none!important';
+  host.style.setProperty('--cover','url("'+cover.href+'")');
   const orb = $('orb');
   function show() {
     if (!dialog.open) dialog.showModal();
@@ -1530,29 +2024,64 @@ article{border-color:#b08265}#fast{padding:9px;border-radius:14px}#decision butt
         score();
       }),
   );
-  function options() {
-    $('preset').replaceChildren();
-    [...presets, ...db.templates].forEach(([name], i) => $('preset').add(new Option(name, i)));
+  const sessions = new Map();
+  function setWorld(w) {
+    current = worldKeys.includes(w) ? w : '现实';
+    $('preset').value = current;
+    const [intro, labels] = worlds[current];
+    $('genreNote').textContent = intro;
+    [3, 10, 11, 9].forEach((i, j) => (fields[i] = labels[j]));
+    fields[35] = historical.has(current) ? '行事与研习' : '工作与学习';
+    groups = worldGroups(current);
+    mountQuick();
+    $('fields').replaceChildren();
+    for (const [title, ids] of sections) {
+      const block = document.createElement('div'),
+        h = document.createElement('h4');
+      h.textContent = title === '世界观专属' ? current + '专属' : title;
+      block.className = 'grid';
+      $('fields').append(h, block);
+      for (const i of ids) {
+        const l = f[i].parentElement;
+        l.lastChild.textContent = fields[i];
+        l.hidden = !available(i);
+        block.append(l);
+        const n = $('len' + i);
+        n.parentElement.firstChild.textContent = fields[i];
+        n.setAttribute('aria-label', fields[i] + '字数');
+        $('limits').append(n.parentElement);
+      }
+    }
+    $('limits').append($('len' + fields.length).parentElement);
+    $('epochs').replaceChildren();
+    for (const i of stages) {
+      const l = document.createElement('label'),
+        c = document.createElement('input');
+      c.type = 'checkbox';
+      c.onchange = () => {
+        f[i].checked = c.checked;
+        refresh();
+      };
+      l.append(c, fields[i]);
+      $('epochs').append(l);
+    }
   }
-  function apply() {
+  function options() {
+    $('template').replaceChildren(new Option('读取个人模板…', ''));
+    db.templates.forEach(([name, , , , , , , g], i) =>
+      $('template').add(new Option((g?.world || '现实') + ' · ' + name, i)),
+    );
+  }
+  function apply(saved = null) {
+    const w = saved?.[7]?.world || $('preset').value || '现实';
+    setWorld(w);
     clearWorld();
     $('char').value = '';
     $('books').value = '';
-    const [, ids, wish, src = [4], custom = '', count = 10, book = '', g] = [...presets, ...db.templates][
-      +$('preset').value
-    ];
+    const defaults = [...base, 9, 10, 43, 44, ...(exotic.has(current) ? [4] : [])];
+    const [, ids, wish, src = [4], custom = '', count = 10, book = '', g] = saved || ['', defaults, ''];
     restore(g);
-    f.forEach(
-      (c, i) =>
-        (c.checked = g
-          ? ids.includes(i)
-          : i === 31
-            ? ids.includes(29) && +$('preset').value >= presets.length
-            : i >= 29 && i <= 30
-              ? false
-              : ids.includes(i)),
-    );
-    if (!g && ids.includes(21)) f[29].checked = f[30].checked = true;
+    f.forEach((c, i) => (c.checked = available(i) && ids.includes(i)));
     s.forEach((c, i) => (c.checked = src.includes(i)));
     $('wish').value = wish;
     $('custom').value = custom;
@@ -1561,12 +2090,60 @@ article{border-color:#b08265}#fast{padding:9px;border-radius:14px}#decision butt
     $('extra').value = '';
     refresh();
   }
-  $('preset').onchange = apply;
+  function changeWorld() {
+    const next = $('preset').value;
+    if (busy) {
+      $('preset').value = current;
+      return;
+    }
+    const snapshot = {
+      g: game(),
+      draft,
+      recipe,
+      wish: $('wish').value,
+      values: Object.fromEntries(quick.map(([, el, k]) => [k, el.value])),
+    };
+    sessions.set(current, snapshot);
+    const prior = sessions.get(next);
+    $('failed').hidden = true;
+    $('raw').value = '';
+    $('template').value = '';
+    if (prior) {
+      apply(['', prior.g.enabled, prior.wish, [4], prior.g.custom, 10, '', prior.g]);
+      setQuick(prior.values);
+      f.forEach((c, i) => (c.checked = prior.g.enabled.includes(i) && available(i)));
+      draft = prior.draft;
+      recipe = prior.recipe;
+    } else {
+      apply();
+      draft = [];
+      recipe = null;
+      $('age').value = snapshot.g.age;
+      setQuick(Object.fromEntries(['姓名', '性别'].map((k) => [k, snapshot.values[k]])));
+    }
+    refresh();
+    render();
+    msg(current + ' · ' + (prior ? '已恢复本页草稿' : '已切换世界观'));
+  }
+  worldKeys.forEach((w) => $('preset').add(new Option(w, w)));
+  $('preset').onchange = changeWorld;
+  $('template').onchange = () => {
+    if ($('template').value === '') return;
+    const selected = db.templates[+$('template').value];
+    if ((selected[7]?.world || '现实') !== current) {
+      $('preset').value = selected[7]?.world || '现实';
+      const value = $('template').value;
+      changeWorld();
+      $('template').value = value;
+    }
+    apply(selected);
+    msg('已读取个人模板');
+  };
   options();
   apply();
   const indices = (a) => a.flatMap((x, i) => (x.checked ? [i] : []));
   action('saveT', () => {
-    const name = prompt('模板名称（保存要求和来源选择，不保存聊天与粘贴条目）');
+    const name = prompt('个人模板名称（保存当前世界观和设定，不保存聊天或粘贴条目）');
     if (!name?.trim()) return;
     commit({
       ...db,
@@ -1585,15 +2162,14 @@ article{border-color:#b08265}#fast{padding:9px;border-radius:14px}#decision butt
       ],
     });
     options();
-    $('preset').selectedIndex = $('preset').length - 1;
+    $('template').value = String(db.templates.length - 1);
     msg('模板已保存');
   });
   action('delT', () => {
-    const n = +$('preset').value - presets.length;
+    const n = $('template').value === '' ? -1 : +$('template').value;
     if (n >= 0 && confirm('删除此模板？')) {
       commit({ ...db, templates: db.templates.filter((_, i) => i !== n) });
       options();
-      apply();
     }
   });
   const hiddenField = (x) => !['初始属性', '命运词条'].includes(x.name);
@@ -1612,6 +2188,8 @@ article{border-color:#b08265}#fast{padding:9px;border-radius:14px}#decision butt
         : draft.filter((x) => (one ? x !== one : x.lock && !x.fixed)).map((x) => ({ ...x }));
     if (!Number.isInteger(g.age) || g.age < 0 || g.age > 9999 || (!one && !$('age').value))
       throw Error('请填写有效年龄');
+    data.世界观 = current;
+    data.世界规则 = worlds[current][0];
     data.当前年龄 = g.age;
     if (!one) {
       for (const [i, val] of [
@@ -1635,9 +2213,20 @@ article{border-color:#b08265}#fast{padding:9px;border-radius:14px}#decision butt
     data.指定细节 = Object.fromEntries(
       Object.entries(g.inputs || {}).filter(([key]) => {
         const q = quick.find((x) => x[2] === key);
-        return !q || (included(key, q[4]) && f[q[0]].checked);
+        return !!q && included(key, q[4]) && f[q[0]].checked;
       }),
     );
+    data.细节归属 = Object.fromEntries(
+      quick.filter(([i, input, n]) => Object.hasOwn(data.指定细节, n)).map(([i, input, n]) => [n, fields[i]]),
+    );
+    data.细节按栏整理 = Object.fromEntries(
+      [...new Set(Object.values(data.细节归属))].map((field) => [
+        field,
+        Object.fromEntries(Object.entries(data.指定细节).filter(([name]) => data.细节归属[name] === field)),
+      ]),
+    );
+    delete data.细节归属;
+    delete data.指定细节;
     data.跳过细节 = quick
       .filter(([i, input, label, opts, title]) => !included(label, title))
       .map((x) => x[2]);
@@ -1711,7 +2300,7 @@ article{border-color:#b08265}#fast{padding:9px;border-radius:14px}#decision butt
       (adult
         ? '仅在亲密偏好一项按指定风格写双方成年自愿的偏好、角色、体位与边界；仅描述成年后的当下，未选择的玩法不擅自补全，不编造已发生的情节或对方的同意。'
         : '不写成人亲密偏好。') +
-      '只返回JSON字符串数组，与所需字段顺序和数量完全一致，不带外层字段名。';
+      '世界观限定人物的制度、称谓、日常物件和能力边界。只使用本世界存在的设定，用户给出的具体规则优先。每个事实仅在细节按栏整理指定的对应栏详写，不将其他栏内容重复铺陈。国籍籍贯、学历和身高体重直接给事实，不加抒情或健康细节。家庭成员只写关系与相处，家业只写资源，成长环境不罗列技能。当前关系只写状态与双方已知约定，恋爱特质只写互动模式。避免每段以全名开头，少用极其、极度、底色等套语，不强凑因果。严格控制条目长度，超过目标时优先删套话。只返回JSON字符串数组，与所需字段顺序和数量完全一致，不带外层字段名。';
     const prompt = JSON.stringify({ 所需字段: wanted, 资料: data }, null, 2);
     return { systemPrompt, prompt, wanted, keep, names, g, data, periods, api: $('api').value };
   }
@@ -1955,14 +2544,24 @@ article{border-color:#b08265}#fast{padding:9px;border-radius:14px}#decision butt
   }
   function load(a, g) {
     if (busy || (draft.length && !confirm('替换当前草稿？'))) return;
-    draft = clean(a);
-    recipe = g || null;
-    if (g) restore(g);
-    else {
+    if (g) {
+      if ((g.world || '现实') !== current) {
+        $('preset').value = g.world || '现实';
+        changeWorld();
+      }
+      setWorld(g.world || '现实');
+      clearWorld();
+      $('book').value = $('books').value = $('extra').value = $('char').value = $('wish').value = '';
+      s.forEach((c, i) => (c.checked = i === 4));
+      restore(g);
+    } else {
       $('adult').checked = false;
       intimacy.forEach((_, i) => ($('adult' + i).value = ''));
       adultUI();
     }
+    draft = clean(a);
+    recipe = g || null;
+    $('template').value = '';
     render();
     tab(1);
   }
@@ -1970,7 +2569,8 @@ article{border-color:#b08265}#fast{padding:9px;border-radius:14px}#decision butt
     if (busy || (draft.length && !confirm('清空草稿并重置本次设定？'))) return;
     draft = [];
     recipe = null;
-    $('preset').selectedIndex = 0;
+    $('template').value = '';
+    sessions.delete(current);
     apply();
     render();
     tab(0);
