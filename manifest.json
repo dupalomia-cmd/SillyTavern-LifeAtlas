@@ -1,1 +1,9 @@
-{"display_name":"人生图鉴 · User 生成器","loading_order":100,"requires":[],"optional":[],"js":"index.js","author":"LifeAtlas","version":"0.2.0"}
+{
+  "display_name": "人生图鉴 · User 生成器",
+  "loading_order": 100,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "author": "LifeAtlas",
+  "version": "0.4.0"
+}
