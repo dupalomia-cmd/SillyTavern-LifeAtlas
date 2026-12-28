@@ -542,8 +542,58 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
 #snack:has(#grove[data-mode=star]) #basket.magnet{filter:brightness(1.15)}
 @media(max-height:750px){dialog[data-skin] #snack #mini{max-width:min(360px,40dvh)}#snack.running #petTalk{margin:0}#snack #score{margin:1px}#snack .gameBar{margin:4px 0}}
 @media(prefers-reduced-motion:reduce){#kit #fur,#floating #floatImg{animation:none!important}}
+dialog[open]{width:min(var(--windowW),96vw);font:var(--bodySize)/var(--leading) var(--family);container-type:inline-size;scroll-padding-top:68px}
+dialog header{aspect-ratio:auto;height:clamp(112px,18cqw,185px)}
+dialog :is(button,input,select,textarea,summary,p,label,article,pre,.row,strong,#guideList p){font-family:var(--family)!important}
+dialog :is(.sheet,section p,section summary,section textarea,section pre,#guideList p,section label,section input,section select){font-size:var(--bodySize);line-height:var(--leading)}
+dialog .step{display:flex;align-items:center;gap:10px;font-size:var(--headSize)!important;font-family:var(--family);margin:var(--density) 0 10px;letter-spacing:.04em}
+.step em{font:italic bold 16px Georgia;border:1px solid;border-radius:50%;padding:6px;opacity:.8}
+.sheet,#readDemo{padding:var(--density);border-radius:16px;background:var(--panel);margin-bottom:var(--density);border:1px solid #ad856944}
+#choices,#routes,.sliders{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin-block:13px}
+.sliders{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sliders input{display:block;width:100%;max-width:none;margin:4px 0;padding:0}
+.sliders output{float:right;font-weight:bold}
+#orbSample{border-radius:50%;background:var(--cover) 82% 18% /500% auto;border:2px solid #f6ddbd;margin:auto;box-shadow:0 3px 14px #42221255}
+#choices button{--wash:#fff1cc;--tone:#86471b}
+#choices button:nth-child(2){--wash:#e1ecd3;--tone:#365735}
+#choices button:nth-child(3){--wash:#ffdfcf;--tone:#8c4132}
+[data-skin=astral] #choices button{--wash:#cceeff;--tone:#204976}
+[data-skin=astral] #choices button:nth-child(2){--wash:#e2ddff;--tone:#50377f}
+[data-skin=astral] #choices button:nth-child(3){--wash:#ffebba;--tone:#784413}
+[data-skin=berry] #choices button{--wash:#ffdce8;--tone:#8f375c}
+[data-skin=berry] #choices button:nth-child(2){--wash:#cef4ec;--tone:#235852}
+[data-skin=berry] #choices button:nth-child(3){--wash:#fff3bc;--tone:#764912}
+#choices button,#routes button{white-space:normal!important;min-width:0;padding:12px;border-radius:17px;font-size:var(--bodySize);line-height:1.5;text-align:left;display:block}
+dialog #choices button{background:linear-gradient(150deg,#ffffffa6,transparent 75%),var(--wash)!important;color:var(--tone)!important;border:1px solid #9b74643b!important;position:relative;box-shadow:0 3px 0 #391f1b18}
+#choices button[aria-pressed=true]{outline:2px solid var(--tone);outline-offset:1px}
+#choices button[aria-pressed=true]:after{content:'✓';position:absolute;top:5px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--tone);color:white;text-align:center;font:bold 15px/22px system-ui}
+#choices b,#routes b{display:block;margin:3px 0 5px;font-size:var(--headSize)}
+#choices svg{display:block;width:100%;height:70px;margin:auto}
+#choices svg>g:is(.astro,.bow),[data-skin] #choices .leaf{display:none}
+[data-skin=astral] #choices svg>.astro,[data-skin=berry] #choices svg>.bow{display:inline}
+#fast{z-index:8}#summaryLine{flex:1;min-width:110px;font-size:13px}
+dialog [hidden]{display:none!important}
+@container(max-width:650px){
+#choices,#routes,.sliders{grid-template-columns:1fr;gap:8px}
+#choices button{display:flex;align-items:center;padding:9px 12px 9px 3px}
+#choices svg{width:25%;flex:none;height:50px}
+#choices b,#routes b{font-size:clamp(16px,var(--headSize),20px);margin:0}
+#choices span,#routes button{font-size:clamp(13px,var(--bodySize),17px)}
+#routes button{padding:8px 12px}
+dialog nav{display:flex;gap:3px;padding:6px 3px;flex-wrap:wrap}
+dialog nav button{padding:6px 3px!important;min-width:0;font-size:13px!important;flex:auto}
+dialog section{padding:10px}
+#fast{padding:6px;gap:4px}#summaryLine{flex-basis:100%;line-height:1.25}
+.row>*{min-width:0;max-width:100%}
+}
+dialog #preferences .sliders label{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px;padding:10px}
+.sliders label input{grid-column:1/-1}
+#floating{transition:opacity .35s}
+#floating.idle:not(:hover):not(:active){opacity:.42}
+#floating.idle:not(:hover) #floatSay,#floatSay:empty{display:none}
+@container(max-width:650px){dialog nav #settingsTab{flex:0 1 44px}#choices button:nth-child(3) span{padding-right:29px}}
 </style><button id="orb" aria-label="打开人生图鉴" title="点击打开 · 拖动移位"></button><dialog aria-label="人生图鉴"><header><div><small>LIFE ATLAS</small><h2>人生图鉴</h2><em>栗子小屋 · 秋冬篇</em></div></header>
-<nav><button>人生设定</button><button>人物档案</button><button>收藏册</button><button id="guideTab">使用指南</button><button id="close" aria-label="关闭" style="flex:0 0 40px;margin-left:auto">×</button><span id="msg" role="status"></span></nav><div id="themeBar"><button data-key="">🌰 栗子小屋</button><button data-key="astral">✦ 星轨观测站</button><button data-key="berry">♡ 莓兔甜品屋</button></div><div class="row" id="cancelRow"><button id="cancelJob" hidden>取消生成 · 保留原稿</button></div><div id="decision" hidden></div><div id="petArea"><aside id="snack" hidden>
+<nav><button>人生创作</button><button>人物档案</button><button>收藏册</button><button id="guideTab">使用指南</button><button id="settingsTab" title="设置" aria-label="设置">设置</button><button id="close" aria-label="关闭" style="flex:0 0 40px;margin-left:auto">×</button><span id="msg" role="status"></span></nav><div class="row" id="cancelRow"><button id="cancelJob" hidden>取消生成 · 保留原稿</button></div><div id="decision" hidden></div><div id="petArea"><aside id="snack" hidden>
 <div class="row" style="justify-content:space-between"><strong>栗子雨 · 林间小铺</strong><button id="fold">收起</button></div>
 <div id="petTalk" aria-live="polite"></div>
 <div id="grove" tabindex="0" aria-label="接栗子，左右方向键或拖动篮子">
@@ -552,90 +602,57 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
 <div id="mission" hidden></div><div id="mini" hidden></div><div id="score"></div><div class="gameBar"><button class="go" id="again">开始</button><button id="pauseGame" disabled>暂停</button><button id="endGame" hidden>结束本局</button><button id="assist" hidden title="桌宠技能 · E">技能</button></div><div class="row" style="justify-content:center"><button id="feed">喂小鱼</button><button id="rub">摸头</button><button id="dress">换装饰</button><small id="bond"></small></div>
 <select id="weather" aria-label="栗子雨玩法"><option value="calm">林间 · 经典</option><option value="wind">晚风 · 飘移挑战</option><option value="star">星夜 · 连击加倍</option></select><p>拖动篮子或按 ← →　金栗 +5，避开刺球。蓝盾抵挡一次，紫星让篮子变宽 5 秒。接栗子蓄能，点磁吸可吸引 4 秒。E 技能 · P 暂停</p>
 
-</aside><div class="row"><button id="play">栗猫 · 接栗子</button><label><input id="autoPlay" type="checkbox" checked>等待生成时展开</label></div>
-<details id="petSetup"><summary>桌宠设置</summary><div class="row"><label>昵称 <input id="petName" maxlength="10" placeholder="栗猫"></label><button id="resetBuddy">归位</button></div><p>轻点、连戳或长按抱抱，拖动可换位置。每个主题可分别取名。小游戏展开时，伙伴会移到游戏内。</p><div class="row"><select id="petType"><option value="">每次随机性格</option></select><label><input type="checkbox" id="petVisible">悬浮陪伴</label><label><input id="petFixed" type="checkbox">固定位置</label><label>大小<input id="petSize" type="range" min="58" max="145" value="87"></label></div></details>
+</aside><button id="play" hidden></button>
 <button id="floating" hidden><span id="floatSay"></span><img draggable="false" id="floatImg" alt="点我互动"></button></div>
 <button id="resumePainting" hidden>继续查看上次画像</button><div hidden id="artPanel"><div class="row"><strong>✧ 人设画像</strong><span id="artWho"></span><button id="artClose">收起</button></div>
 <textarea rows="5" id="artPrompt" aria-label="生图提示词"></textarea><div class="row"><button id="artCopy">复制提示词</button>
-<select id="artService" aria-label="绘图服务"><option value="naiST">NovelAI · NAI 酒馆密钥</option><option value="nai">NovelAI · NAI 令牌直连</option><option value="banana">Nano Banana · Google Gemini</option><option value="sf">硅基流动</option><option value="openai">OpenAI</option><option value="compatible">自定义 · OpenAI 兼容</option><option value="local">本机 · Stable Diffusion WebUI</option></select></div>
-<p id="artHint"></p>
-<div class="row"><select id="artPreset" aria-label="常用绘图模型"></select><select id="artSize" aria-label="绘图比例"><option value="portrait">竖幅 · 半身</option><option value="square">正方形 · 头像</option><option value="landscape">横幅 · 场景</option></select><button id="artTags">AI 转英文标签</button><button id="artRestore" hidden>还原提示词</button><a id="artSite" target="_blank" rel="noopener noreferrer" style="color:inherit">前往官网 ↗</a></div>
+<button id="artCfg">绘图服务设置 ↗</button></div>
+<p id="artCurrent"></p>
+<div class="row"><select id="artSize" aria-label="绘图比例"><option value="portrait">竖幅 · 半身</option><option value="square">正方形 · 头像</option><option value="landscape">横幅 · 场景</option></select><button id="artTags">AI 转英文标签</button><button id="artRestore" hidden>还原提示词</button><a id="artSite" target="_blank" rel="noopener noreferrer" style="color:inherit">前往官网 ↗</a></div>
 <div id="artNegative"><p>负面提示词 · 不想出现的内容</p><textarea rows="2" id="artNeg" aria-label="负面提示词">lowres, blurry, bad anatomy, extra fingers, text, watermark, signature</textarea><button id="copyNeg">复制负面词</button></div>
-<div class="row"><input id="artURL" type="url" placeholder="HTTPS 基址含 /v1 或完整生图地址"><input id="artModel" placeholder="模型 ID"><input id="artKey" type="password" autocomplete="off" placeholder="专用 API Key · 本页临时使用"></div>
+
 <p>生图只发送提示词与绘图参数。密钥仅留在本页，服务可能收费。没有密钥可复制到网站使用。</p>
 <div class="row"><button class="go" id="artRun">确认生图 · 1 张</button><button id="useCover" hidden>设为收藏册封面</button><a id="saveArt" target="_blank" rel="noopener noreferrer" hidden>保存 / 打开原图</a></div>
 <p id="artNote" role="status"></p><img id="artImage" alt="人设画像" hidden referrerpolicy="no-referrer"></div>
-<section><div class="row"><strong>创作方式</strong><select id="entryMode"><option value="pick">项目选择与随机</option><option value="free">自由写 · AI 补全</option><option value="sim">✦ 人生模拟器</option></select></div><div class="row"><strong>世界观</strong><select id="preset" aria-label="世界观"></select><select id="topic" aria-label="题材"></select><select id="template" aria-label="个人模板"></select><button id="saveT">另存模板</button><button id="delT">删除自建模板</button></div><details><summary>叠加设定 · 可多选</summary><div class="grid" id="mods"></div></details><p id="genreNote"></p><p>切换世界观会暂存本页草稿，首次切换沿用姓名、年龄和性别。请重新确认角色卡和世界书。刷新前请保存重要档案。</p>
-<h3>01　连接与取材</h3><div class="row">生成 API<select id="api"><option value="">当前酒馆连接</option></select><button id="sync">刷新列表</button></div><p>可选酒馆连接配置或独立 API。测试会发送一条短消息。所选资料会发给该连接，词条生成也使用它。开场和最近聊天默认关闭。</p><div id="directBox" hidden><input id="url" type="url" placeholder="服务商的 HTTPS 基址，含 /v1，或完整 chat/completions 地址"><input id="model" placeholder="模型 ID"><input id="token" type="password" autocomplete="off" placeholder="API Key（仅保留在本页，换地址会清空）"><p>仅直连可信服务。需服务端允许浏览器跨域。请先输入网址再填密钥。密钥不会写入存档。</p></div><div class="row"><button id="test">测试连接</button><span id="testStatus"></span></div><details id="presetPanel"><summary>写作预设 · 跟随酒馆 / 自选 / 上传</summary>
-<div class="row"><select id="writePreset" aria-label="写作预设"></select><button id="writerRefresh">刷新预设</button><button id="writerOpen">上传预设</button><input hidden id="writerFile" type="file" accept=".json,.txt"><button id="deleteWriter" hidden>移除上传</button></div>
-<p id="writeStatus" role="status"></p><p>用于成稿、人生模拟器开局和改稿。启用的预设文字会发送给所选写作接口，每批会增加用量。参数按接口能力应用。只在插件内生效，不切换聊天或模型。</p>
-<details><summary>核对提示词与参数</summary><pre id="writePreview"></pre></details></details>
-<div class="row">参考角色<select id="char"><option value="">跟随当前角色</option></select></div><div class="row" id="sources"></div>
-<div class="row"><label>开场白<select id="introSource"><option value="">不读取开场白</option><option value="card">角色卡原始开场白</option><option value="chat">当前聊天开场白</option></select></label>
+<section id="create"><h3 class="step"><em>01</em>你想怎么开始？</h3><select hidden id="entryMode"><option value="pick">人设选择器</option><option value="free">自由创作</option><option value="sim">✦ 人生模拟器</option></select><div id="choices"><button data-mode="pick"><svg aria-hidden="true" viewBox="0 0 192 70" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="leaf"><path d="M10 52Q17 25 45 32 41 58 10 52ZM8 57l31-21M27 42Q13 27 33 16l2 16M161 58q-9-23 15-25 8 23-15 25zM163 52l19-28"/></g><g class="astro"><ellipse cx="97" cy="36" rx="89" ry="17" transform="rotate(-10 97 36)"/><circle cx="26" cy="35" r="5"/><path d="M164 7q-13 22 10 21-25 17-10-21zM43 21v17m-8-8h17"/></g><g class="bow"><path d="M16 34q-14-21 6-11l8 6q27-23 18 4 9 24-18 3-25 20-14-2zM29 34l-7 21m11-21 9 19M155 35q4-11 12-3 8-9 12 3 0 10-12 21-12-10-12-21zM167 30l-6-9m6 9 7-9"/></g><g fill="var(--wash)"><rect x="70" y="6" width="56" height="58" rx="6"/><path d="M83 7v56M90 21l4 4 6-8m-10 21 4 4 6-8m-10 21 4 4 6-8M106 22h12m-12 16h12m-12 16h12"/></g><path d="M54 11v10m-5-5h10m85 25v10m-5-5h10"/></svg><span><b>人设选择器</b>按现成模板勾选细节，或随机填空。内置选项不合适？让 AI 读世界书后重新出选项。</span></button><button data-mode="free"><svg aria-hidden="true" viewBox="0 0 192 70" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="leaf"><path d="M10 52Q17 25 45 32 41 58 10 52ZM8 57l31-21M27 42Q13 27 33 16l2 16M161 58q-9-23 15-25 8 23-15 25zM163 52l19-28"/></g><g class="astro"><ellipse cx="97" cy="36" rx="89" ry="17" transform="rotate(-10 97 36)"/><circle cx="26" cy="35" r="5"/><path d="M164 7q-13 22 10 21-25 17-10-21zM43 21v17m-8-8h17"/></g><g class="bow"><path d="M16 34q-14-21 6-11l8 6q27-23 18 4 9 24-18 3-25 20-14-2zM29 34l-7 21m11-21 9 19M155 35q4-11 12-3 8-9 12 3 0 10-12 21-12-10-12-21zM167 30l-6-9m6 9 7-9"/></g><g fill="var(--wash)"><path d="M65 55l8-36 49 7-8 38zM78 34l16 3m-19 5 14 2m-16 6 12 2"/><path d="M94 48Q110 6 138 6l-5 21-13 6 9 1q-10 14-35 14zM90 57l36-40"/></g><path d="M54 11v10m-5-5h10m85 25v10m-5-5h10"/></svg><span><b>自由创作</b>写几句灵感或粘贴半份旧稿。AI 保留你写的设定，按所选模板补齐其余内容。</span></button><button data-mode="sim"><svg aria-hidden="true" viewBox="0 0 192 70" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="leaf"><path d="M10 52Q17 25 45 32 41 58 10 52ZM8 57l31-21M27 42Q13 27 33 16l2 16M161 58q-9-23 15-25 8 23-15 25zM163 52l19-28"/></g><g class="astro"><ellipse cx="97" cy="36" rx="89" ry="17" transform="rotate(-10 97 36)"/><circle cx="26" cy="35" r="5"/><path d="M164 7q-13 22 10 21-25 17-10-21zM43 21v17m-8-8h17"/></g><g class="bow"><path d="M16 34q-14-21 6-11l8 6q27-23 18 4 9 24-18 3-25 20-14-2zM29 34l-7 21m11-21 9 19M155 35q4-11 12-3 8-9 12 3 0 10-12 21-12-10-12-21zM167 30l-6-9m6 9 7-9"/></g><g fill="var(--wash)"><g transform="rotate(-15 86 36)"><rect x="61" y="11" width="42" height="48" rx="5"/><path d="M70 22h10m-10 7h7"/></g><g transform="rotate(12 109 37)"><rect x="88" y="9" width="43" height="53" rx="5"/><path d="M109 17l4 13 11 5-11 4-4 15-4-15-11-4 11-5z"/></g></g><path d="M54 11v10m-5-5h10m85 25v10m-5-5h10"/></svg><span><b>人生模拟器</b>分配七项属性，从六张命运牌中选三张，做出人生抉择。也可以一键全随机开局。</span></button></div><h3 class="step"><em>02</em>故事发生在哪里？</h3><div class="sheet"><div class="row"><label>世界观 <select id="preset"></select></label><label>细分题材 <select id="topic"></select></label></div><p id="genreNote"></p><b>补充世界观</b>（可多选，例如修仙 ＋ 重生）<div class="grid" id="mods"></div><p>切换世界会暂存本页草稿。刷新前请保存重要档案。</p></div><h3 class="step"><em>03</em>这次参考哪些资料？</h3><div class="sheet"><div class="row">参考角色<select id="char"><option value="">跟随当前角色</option></select></div><div class="row" id="sources"></div><p>角色卡提供对方的身份和性格。勾选世界书，可读入地点、规则和 NPC，也可直接粘贴自己的世界背景。</p><div id="world" hidden><p id="libNote"></p><div class="row"><select id="books"><option value="">选择一本世界书</option></select><input id="book" placeholder="也可输入书名或留空读主书"><button id="fetchBook">读取条目</button></div><p id="worldNote"></p><div class="row">或导入本地 JSON<input type="file" accept=".json" id="wiFile"></div><input id="filter" placeholder="搜标题、关键词、正文"><div class="row"><button id="allEntries">全选匹配</button><button id="enabledEntries">按原书开关</button><button id="noEntries">全关</button></div><div id="entries"></div><div class="row"><button id="prev">上一页</button><span id="counter"></span><button id="next">下一页</button></div><textarea id="extra" placeholder="可补充粘贴世界资料"></textarea><details><summary>精简长世界书（AI 摘要，消耗 Token）</summary><div class="row"><button id="summarizeBook">整理已选条目 · AI 摘要</button><label><input type="checkbox" id="useDigest">复用本页摘要</label></div><p id="digestInfo">生成摘要会将选中条目发给写作接口。变更取材后需要更新。</p><details><summary>核对摘要</summary><textarea id="digestText" rows="6" readonly></textarea></details></details><label>世界书使用方式 <select id="lore"><option>优先世界书，允许合理补全</option><option>严格遵循世界书，整栏缺失标为待确认</option><option>仅供参考</option><option>忽略世界书</option></select></label></div><div class="row"><label>开场白<select id="introSource"><option value="">不读取开场白</option><option value="card">角色卡原始开场白</option><option value="chat">当前聊天开场白</option></select></label>
 <label id="history" hidden>最近 <input type="number" min="0" max="50" value="10" id="count"> 条后续消息</label></div>
-<p id="chatScope" role="status"></p><small id="sourceHint"></small>
-<details id="facePanel"><summary>◉ 参考 User 头像 · 可选</summary>
+<p id="chatScope" role="status"></p><small id="sourceHint"></small></div><div id="pickStart"><h3 class="step"><em>04</em>你想扮演谁？</h3><div class="sheet"><div class="row"><div class="row"><label>姓名 <input id="playerName" placeholder="留空由 AI 取名"></label></div><div class="row">当前年龄 <input type="number" id="age" min="0" max="9999" value="23" required> 岁</div></div><b>我的要求</b>（保留哪些设定，避开什么套路）<textarea id="wish" rows="3" placeholder="固定条件、世界观、希望避免的套路…"></textarea></div><div id="routes"><button id="manual"><b>自己挑选</b>展开内置选项，逐项挑选或手写。免费。</button><button id="live"><b>让 AI 出选项</b>按已选资料生成新的下拉选项。消耗 Token，不写成稿。</button><button id="randomNow"><b>帮我填空白</b>从现有选项里随机挑，保留已填内容。免费。</button></div><p id="poolNote" role="status"></p><details id="manualBox"><summary>手动指定细节与随机选项 <span id="localCount"></span></summary><div class="row" style="justify-content:space-between;margin-top:16px"><h3>自定义人设</h3><button id="resetQ">清空填写</button></div><p>关闭整组或单项，可跳过随机与 AI 补写。关闭时暂存输入，重新开启可继续修改。最后以第 05 部分的输出清单为准。</p><div class="grid" id="gates"></div><div id="quick"></div></details><details><summary>让 AI 出多少选项？（生成前设置）</summary><div class="row"><label>每项候选 <select id="poolSize"><option>6</option><option selected>10</option><option>16</option></select></label><label><input type="checkbox" id="blend">随机时混入内置词条</label></div><p>先选世界书条目，再点「让 AI 出选项」。完成后打开「自己挑选」查看。只想换外貌时，在外貌组内单独生成。</p></details><details id="rollTools"><summary>重新搭配与撤销（不影响成稿）</summary><div class="row"><label><input type="checkbox" id="randomBlank" checked>随机留空</label><label><input type="checkbox" id="randomOff" checked>随机关闭非基础项</label><button id="recover" hidden>恢复随机关闭项</button></div><p>留空的细节由 AI 补写，关闭的项目跳过不写。点 ◆ 可解除锁定。</p><div class="row"><button id="shuffleOpen">重抽未锁细节</button><button id="undoRand" disabled>撤销上一步</button><button id="localOpts">恢复内置选项</button><button id="preRandom" hidden>回到随机前</button></div><p>重抽会更换没锁住的手填内容。撤销只退一步，回到随机前会撤销后来的手改。恢复内置选项只换回下拉列表。</p></details></div><div id="freeStart"><h3 class="step"><em>04</em>写下你的想法</h3><div id="briefBox"><p>使用通用模板，或选当前世界观和题材下的个人模板。只取栏目结构，不带入随机细节、属性、词条或项目页的姓名年龄。需要固定的内容直接写在下面。</p><textarea id="brief" rows="6" placeholder="写下你的想法或粘贴半成品。例如，27 岁的夜班电台主持，怕冷场，私下却很少说话。补充她的生活习惯和一句开场白。"></textarea></div></div><div id="simBoard" hidden><h3 class="step"><em>04</em>掷属性，抽命运牌</h3><div class="fateHead"><b id="fateTitle"></b><span>人生模拟器</span><span id="rollNo"></span></div><div class="row"><label><input type="checkbox" id="bookSim">开局预读世界书</label><small id="simHint"></small></div>
+<div class="row"><button id="destiny" class="go">✦ 一键抽牌并生成</button><button id="spin">重掷属性与未选牌</button><button id="autoThree">随机选三张</button></div>
+<p>一键开局会重抽全部属性、三张牌与抉择，直接生成。想自己挑牌，请在下方选好后点「按这手牌生成」。勾选世界书时先读书，未勾选时按本地世界开局。保留档案锁定项，不使用项目页输入或成人选项。</p><h3>Ⅰ　初始属性</h3><div class="row"><label><input type="checkbox" id="attr">使用属性</label><button id="roll">⚄ 随机分配</button></div><select id="mode"><option value="free">自由分配</option><option value="budget">限额分配 · 420 点</option><option value="talent">天赋加减点</option></select> <span id="balance"></span><p>属性与词条只影响生成，不写入人设。明确填写的内容优先。</p><div id="bars"></div>
+<h3>Ⅱ　命运卡牌</h3><p>点卡片选中，再点取消。最多三张。重抽未选卡保留已选牌，随机选三张会重新选择。</p><div class="row"><label><input type="checkbox" id="trait">使用词条</label><button id="deal">✧ 重抽未选卡</button><span id="picked"></span></div><div id="deck"></div><details><summary>添加自定义或 AI 词条</summary><div class="row"><input id="talName" placeholder="词条名称"><input id="talInfo" placeholder="具体影响"><select id="talStat"></select><input id="talDelta" type="number" min="-30" max="30" value="5"><button id="addTalent">加入卡池</button><button id="aiTalent">用已选资料生成三张</button></div><p>自定义加减点范围 −30 到 +30。点击卡片选用，保存模板可保留卡池。</p></details>
+<h3>✦ 命运岔路</h3><p id="fateScene"></p><div class="row" id="paths"></div><button id="noChoice">跳过事件</button><p id="fateDelta"></p></div><h3 class="step"><em>05</em>人设要写成什么样？</h3><div id="freeBox" hidden><label>输出模板 <select id="outline"></select></label><p id="freeList"></p></div><div id="styleHome"><div id="styleBlock"><div class="row"><label>文风 <select id="prose"><option>混合式</option><option>酒馆精简</option><option>详细人物档案</option><option>文学叙述</option><option>白描写实</option><option>标签式</option><option>自定义</option></select></label><label>排版 <select id="format"><option>分层排版</option><option>混合式</option><option>逐项标题</option><option>条目式</option><option>YAML</option></select></label></div>
+<textarea id="customStyle" hidden placeholder="描述希望的语气、句式和详略"></textarea><div class="row"><label>正文目标字数 <input id="budget" type="number" min="1" placeholder="不限"></label><label>目标 Tokens <input id="tokens" type="number" min="1" placeholder="不限"></label></div><p>整份生成按较小目标等比调节各栏参考字数，预估每字 1.5 Tokens，标题和排版另计。单栏重绘沿用该栏目标。</p></div></div><div class="row"><label>档案输出 <select id="combine"><option value="yes">合并相近栏目</option><option value="no">逐项独立输出</option></select></label></div><div id="chosenBox"><div class="row"><select id="path"><option value="all">整份生成</option><option value="step">逐阶段确认</option><option value="branch">每阶段三选一</option></select></div><details><summary>人生经历与亲密偏好</summary><p>已到达的阶段默认开启，每段写具体事件、选择和后果。可手动取消。</p><div class="grid" id="epochs"></div><p id="paperAdultNotice" hidden>自由模板不会带入独立的成人偏好栏目。切回内置模板后可单独确认。</p><div id="adultBox"><label><input id="adult" type="checkbox">18+ 亲密偏好 · 我确认涉及双方均已成年且自愿</label><div id="adultFields" hidden></div></div>
+</details><details><summary>调整输出栏目与篇幅</summary><h3>选择要写的内容</h3><div class="row"><button id="minimal">精简清单</button><button id="all">全选</button><button id="none">清空</button><span id="total"></span></div><p id="activeHint" hidden>当前使用自由模板。这里勾选的是写作素材，输出标题由上方模板决定。已锁定且模板未收录的正文，需要先解锁或补回标题。</p><p id="outlineHint">每组可单独展开或融合。身份基本三项单列。分阶段确认时经历逐段写，整份生成时可融合。灰色项目需先在上方启用。未勾选的栏目不会输出。自定义名称用逗号分开，同名合并。</p><div id="fields"></div><details open><summary>实际输出清单</summary><p id="checklist"></p><p id="tips" style="white-space:pre-line"></p></details>
+<textarea hidden id="custom" placeholder="例如：宠物，口头禅，随身物品"></textarea></details><details><summary>个人方案（保存或载入整套勾选）</summary><div class="row"><select id="template" aria-label="个人模板"></select><button id="saveT">另存模板</button><button id="delT">删除自建模板</button></div></details><details><summary>逐项参考字数</summary><select id="sizePreset"><option value="">切换整套字数…</option><option value=".7">精炼 · 70%</option><option value="1">标准 · 100%</option><option value="2">详尽 · 200%</option><option value="custom">自定义 · 逐项填写</option></select><div id="limits"></div><p>单项 1–3000 字，姓名、年龄等事实短答及手填固定值优先。模型实际字数可能有偏差。</p></details><p>分阶段或目标总长超过约 1800 字时会多次调用模型。每段确认后再写下一段，最后整理其他字段。生成中请勿切换聊天。</p><p>AI 使用上方选定的连接，选中资料会发给模型。全部取消参考即可让模型自由生成。新结果将替换未锁定的草稿。</p></div><details id="designPanel"><summary>✧ 自由模板与文风 · 上传 / 粘贴<span id="designActive"></span></summary>
+<p>三种创作方式都能用。自由模板决定标题和层级，内置分组、融合与分段确认暂时停用。选择器模式仍用已勾选的细节和要求。切回内置模板可恢复原设置。</p>
+<div class="row"><label>输出结构<select id="paperChoice"><option value="">内置模板</option></select></label><button id="newPaper">＋ 上传自由模板</button><button id="deletePaper">移除模板</button></div>
+<div id="paperRules" hidden><label>没有对应位置的项目<select id="unmatched"><option value="fit">融入相近栏目</option><option value="append">追加到末尾</option><option value="skip">跳过</option></select></label><p id="paperNote" style="white-space:pre-wrap"></p></div>
+<div class="row"><select id="styleChoice" aria-label="已存文风"></select><button id="newStyle">＋ 上传文风</button><button id="deleteStyle">移除文风</button></div>
+<div id="patternEdit" hidden><h3 id="patternTitle"></h3><input type="file" id="patternFile" accept=".txt,.md,.json,.yaml,.yml"><p>支持 UTF-8 的 TXT、Markdown 和 JSON。模板还可用缩进式 YAML 文本。文件在本地解析。<span id="extractHint">粘贴人设示例后先点「提取标题」，检查并移除原角色资料。</span></p><input id="patternName" maxlength="50" placeholder="起个名字"><textarea id="patternBody" rows="9" aria-label="导入预览与编辑"></textarea><p role="status" id="patternStatus"></p>
+<div class="row"><button id="stripExample">提取标题</button><button class="go" id="savePattern">保存并使用</button><button id="closePattern">取消</button></div></div></details><details id="facePanel"><summary>◉ 参考 User 头像 · 可选</summary>
 <div class="row"><img hidden id="faceImg" alt="参考图预览"><button id="faceRefresh">刷新当前头像</button><input type="file" id="faceFile" accept="image/png,image/jpeg,image/webp,image/avif,image/gif"><button id="faceClear">清除</button></div>
 <p id="faceHint"></p>
 <div class="row"><select id="faceMode"><option value="inline">直接带图写人设 · 推荐</option><option value="st">先识图 · 酒馆图像描述</option><option value="direct">先识图 · 独立视觉 API</option><option value="notes">只用手填文字</option></select><button id="faceConfirm" disabled>确认使用此图</button></div>
 <p id="faceNotice" role="status"></p><textarea id="faceText" rows="3" placeholder="可补充外貌要求，如「保留发型，衣服换成宗门常服」。"></textarea>
 <label><input type="checkbox" id="faceUse">生成时参考已确认的图片或文字（需开启外貌栏目，手填设定优先）</label></details>
-<div id="world" hidden><div class="row"><button id="summarizeBook">整理已选条目 · AI 摘要</button><label><input type="checkbox" id="useDigest">复用本页摘要</label></div><p id="digestInfo">生成摘要会将选中条目发给写作接口。变更取材后需要更新。</p><details><summary>核对摘要</summary><textarea id="digestText" rows="6" readonly></textarea></details><p id="libNote"></p><div class="row"><select id="books"><option value="">选择一本世界书</option></select><input id="book" placeholder="也可输入书名或留空读主书"><button id="fetchBook">读取条目</button></div><p id="worldNote"></p><div class="row">或导入本地 JSON<input type="file" accept=".json" id="wiFile"></div><input id="filter" placeholder="搜标题、关键词、正文"><div class="row"><button id="allEntries">全选匹配</button><button id="enabledEntries">按原书开关</button><button id="noEntries">全关</button></div><div id="entries"></div><div class="row"><button id="prev">上一页</button><span id="counter"></span><button id="next">下一页</button></div><textarea id="extra" placeholder="可补充粘贴世界资料"></textarea></div>
+
 <details><summary>角色关联 · 剧情线索 · 分期</summary><div class="row">与角色的关联<select id="relation"><option>自动</option><option>独立人生</option><option>轻度关联</option><option>深度关联</option><option>命运纠葛</option></select><label><input type="checkbox" checked id="network">NPC 关系网</label></div>
 <div class="row"><label><input type="checkbox" id="unfinished" checked>未完成的事</label><label><input type="checkbox" id="friction">潜在矛盾</label><label><input type="checkbox" id="opening" checked>关系突破口</label></div>
-<div class="row">经历分期<select id="era"><option value="auto">跟随世界观</option><option value="human">按人类年龄</option><option>修仙</option><option>西幻</option><option>东方玄幻</option><option>武侠</option><option>星际</option><option>末世</option></select></div><label><input type="checkbox" id="vary">尽量避开近 15 份存档中的高频设定（发送关键词）</label><p id="trend"></p></details>
-<details id="designPanel"><summary>✧ 自由模板与文风 · 上传 / 粘贴<span id="designActive"></span></summary>
-<p>三种创作方式都能用。自由模板决定标题和层级，内置分组、融合与分段确认暂时停用。项目模式仍用已勾选的细节和要求。切回内置模板可恢复原设置。</p>
-<div class="row"><label>输出结构<select id="paperChoice"><option value="">内置模板</option></select></label><button id="newPaper">＋ 上传自由模板</button><button id="deletePaper">移除模板</button></div>
-<div id="paperRules" hidden><label>没有对应位置的项目<select id="unmatched"><option value="fit">融入相近栏目</option><option value="append">追加到末尾</option><option value="skip">跳过</option></select></label><p id="paperNote" style="white-space:pre-wrap"></p></div>
-<div class="row"><select id="styleChoice" aria-label="已存文风"></select><button id="newStyle">＋ 上传文风</button><button id="deleteStyle">移除文风</button></div>
-<div id="patternEdit" hidden><h3 id="patternTitle"></h3><input type="file" id="patternFile" accept=".txt,.md,.json,.yaml,.yml"><p>支持 UTF-8 的 TXT、Markdown 和 JSON。模板还可用缩进式 YAML 文本。文件在本地解析。<span id="extractHint">粘贴人设示例后先点「提取标题」，检查并移除原角色资料。</span></p><input id="patternName" maxlength="50" placeholder="起个名字"><textarea id="patternBody" rows="9" aria-label="导入预览与编辑"></textarea><p role="status" id="patternStatus"></p>
-<div class="row"><button id="stripExample">提取标题</button><button class="go" id="savePattern">保存并使用</button><button id="closePattern">取消</button></div></div></details>
-<div class="row"><label>档案输出 <select id="combine"><option value="yes">合并相近栏目</option><option value="no">逐项独立输出</option></select></label></div>
-<div id="simBoard" hidden><div class="fateHead"><b id="fateTitle"></b><span>人生模拟器</span><span id="rollNo"></span></div>
-<div class="row"><label><input type="checkbox" id="bookSim">开局预读世界书</label><small id="simHint"></small></div>
-<div class="row"><button id="destiny" class="go">✦ 一键抽牌并生成</button><button id="spin">重掷属性与未选牌</button><button id="autoThree">随机选三张</button></div>
-<p>一键开局会重抽全部属性、三张牌与抉择，直接生成。想自己挑牌，请在下方选好后点「按这手牌生成」。勾选世界书时先读书，未勾选时按本地世界开局。保留档案锁定项，不使用项目页输入或成人选项。</p><h3>Ⅰ　初始属性</h3><div class="row"><label><input type="checkbox" id="attr">使用属性</label><button id="roll">⚄ 随机分配</button></div><select id="mode"><option value="free">自由分配</option><option value="budget">限额分配 · 420 点</option><option value="talent">天赋加减点</option></select> <span id="balance"></span><p>属性与词条只影响生成，不写入人设。明确填写的内容优先。</p><div id="bars"></div>
-<h3>Ⅱ　命运词条</h3><div class="row"><label><input type="checkbox" id="trait">使用词条</label><button id="deal">✧ 重抽未选卡</button><span id="picked"></span></div><div id="deck"></div><details><summary>添加自定义或 AI 词条</summary><div class="row"><input id="talName" placeholder="词条名称"><input id="talInfo" placeholder="具体影响"><select id="talStat"></select><input id="talDelta" type="number" min="-30" max="30" value="5"><button id="addTalent">加入卡池</button><button id="aiTalent">用已选资料生成三张</button></div><p>自定义加减点范围 −30 到 +30。点击卡片选用，保存模板可保留卡池。</p></details>
-<h3>✦ 命运岔路</h3><p id="fateScene"></p><div class="row" id="paths"></div><button id="noChoice">跳过事件</button><p id="fateDelta"></p>
-<button class="go" id="fateRun">按这手牌生成</button></div>
-<div id="freeBox" hidden><label>输出模板 <select id="outline"></select></label>
-<div id="briefBox"><p>使用通用模板，或选当前世界观和题材下的个人模板。只取栏目结构，不带入随机细节、属性、词条或项目页的姓名年龄。需要固定的内容直接写在下面。</p>
-<textarea id="brief" rows="6" placeholder="写下你的想法或粘贴半成品。例如，27 岁的夜班电台主持，怕冷场，私下却很少说话。补充她的生活习惯和一句开场白。"></textarea></div><p id="freeList"></p><div id="freeStyle"></div></div>
-<div id="chosenBox"><textarea id="wish" rows="3" placeholder="固定条件、世界观、希望避免的套路…"></textarea>
-<div class="row">当前年龄 <input type="number" id="age" min="0" max="9999" value="23" required> 岁</div>
-<div class="row"><label>姓名 <input id="playerName" placeholder="留空由 AI 取名"></label></div>
-<div class="row"><label>每项候选 <select id="poolSize"><option>6</option><option selected>10</option><option>16</option></select></label><label><input type="checkbox" id="blend">随机时混入内置词条</label><button class="go" id="live">✧ 实时生成选项</button><button id="randomNow">🎲 随机补全</button><button id="shuffleOpen">重抽未锁细节</button><button id="undoRand" disabled>撤销随机</button><button id="localOpts">恢复原始选项</button><button id="preRandom" hidden>回到随机前</button></div>
-
-<div class="row"><label><input type="checkbox" id="randomBlank" checked>随机留空</label><label><input type="checkbox" id="randomOff" checked>随机关闭非基础项</label><button id="recover" hidden>恢复随机关闭项</button></div>
-<p>实时生成会按已选资料更新下拉框，多项分批请求。勾选世界书时请先核对条目，未选书则读取角色主书启用条目。随机补全保留已填项，点下方「生成人设」出稿。留空由 AI 补写，关闭则跳过。</p><p id="poolNote" role="status"></p>
-<details><summary>手动指定细节与随机选项 <span id="localCount"></span></summary><div class="row" style="justify-content:space-between;margin-top:16px"><h3>自定义人设</h3><button id="fill" title="只补全已勾选的生成项目">🎲 补全已选项</button><button id="resetQ">清空填写</button></div>
-<p>关闭整组或单项，可跳过随机与 AI 补写。关闭时暂存输入，重新开启可继续修改。最后以第 05 部分的输出清单为准。</p><div class="grid" id="gates"></div><div id="quick"></div>
-</details>
-<details><summary>人生经历与亲密偏好</summary><h3>02　过往取材范围</h3><p>已到达的阶段默认开启，每段写具体事件、选择和后果。可手动取消。</p><div class="grid" id="epochs"></div>
-<p id="paperAdultNotice" hidden>自由模板不会带入独立的成人偏好栏目。切回内置模板后可单独确认。</p><div id="adultBox"><label><input id="adult" type="checkbox">18+ 亲密偏好 · 我确认涉及双方均已成年且自愿</label><div id="adultFields" hidden></div></div>
-</details><details><summary>调整输出栏目与篇幅</summary><h3>05　选择生成项目</h3><div class="row"><button id="minimal">精简清单</button><button id="all">全选</button><button id="none">清空</button><span id="total"></span></div><p id="activeHint" hidden>当前使用自由模板。这里勾选的是写作素材，输出标题由上方模板决定。已锁定且模板未收录的正文，需要先解锁或补回标题。</p><p id="outlineHint">每组可单独展开或融合。身份基本三项单列。分阶段确认时经历逐段写，整份生成时可融合。灰色项目需先在上方启用。未勾选的栏目不会输出。自定义名称用逗号分开，同名合并。</p><div id="fields"></div><details open><summary>实际输出清单</summary><p id="checklist"></p><p id="tips" style="white-space:pre-line"></p></details>
-<textarea hidden id="custom" placeholder="例如：宠物，口头禅，随身物品"></textarea>
-<div id="styleHome"><div id="styleBlock"><h3>文风与篇幅</h3><div class="row"><label>文风 <select id="prose"><option>混合式</option><option>酒馆精简</option><option>详细人物档案</option><option>文学叙述</option><option>白描写实</option><option>标签式</option><option>自定义</option></select></label><label>排版 <select id="format"><option>分层排版</option><option>混合式</option><option>逐项标题</option><option>条目式</option><option>YAML</option></select></label></div>
-<textarea id="customStyle" hidden placeholder="描述希望的语气、句式和详略"></textarea>
-<label>世界书使用方式 <select id="lore"><option>优先世界书，允许合理补全</option><option>严格遵循世界书，整栏缺失标为待确认</option><option>仅供参考</option><option>忽略世界书</option></select></label>
-<div class="row"><label>正文目标字数 <input id="budget" type="number" min="1" placeholder="不限"></label><label>目标 Tokens <input id="tokens" type="number" min="1" placeholder="不限"></label></div><p>整份生成按较小目标等比调节各栏参考字数，预估每字 1.5 Tokens，标题和排版另计。单栏重绘沿用该栏目标。</p>
-</div></div><h3>06　撰写人设</h3><div class="row"><select id="path"><option value="all">整份生成</option><option value="step">逐阶段确认</option><option value="branch">每阶段三选一</option></select></div><details><summary>逐项参考字数</summary><select id="sizePreset"><option value="">切换整套字数…</option><option value=".7">精炼 · 70%</option><option value="1">标准 · 100%</option><option value="2">详尽 · 200%</option><option value="custom">自定义 · 逐项填写</option></select><div id="limits"></div><p>单项 1–3000 字，姓名、年龄等事实短答及手填固定值优先。模型实际字数可能有偏差。</p></details><p>分阶段或目标总长超过约 1800 字时会多次调用模型。每段确认后再写下一段，最后整理其他字段。生成中请勿切换聊天。</p><p>AI 使用上方选定的连接，选中资料会发给模型。全部取消参考即可让模型自由生成。新结果将替换未锁定的草稿。</p>
-</details></div><pre id="prompt"></pre><div class="row" id="fast"><button id="preview">预览条件</button><button class="go" id="run">✦ 生成人设</button></div></section>
-<section hidden><div class="row"><button id="backSetup">← 返回设定 / 撤销随机</button><label>复制与写入格式 <select id="format2"><option>分层排版</option><option hidden>自由模板</option><option>逐项标题</option><option>混合式</option><option>条目式</option><option>YAML</option></select></label><span id="usage"></span></div>
+<div class="row">经历分期<select id="era"><option value="auto">跟随世界观</option><option value="human">按人类年龄</option><option>修仙</option><option>西幻</option><option>东方玄幻</option><option>武侠</option><option>星际</option><option>末世</option></select></div><label><input type="checkbox" id="vary">尽量避开近 15 份存档中的高频设定（发送关键词）</label><p id="trend"></p></details><p id="summaryLine"></p><pre id="prompt"></pre><div class="row" id="fast"><button id="openPlay">小游戏</button><button id="preview">查看生成条件</button><button class="go" id="run">✦ 生成人设</button></div></section>
+<section hidden><div class="row"><button id="backSetup">← 返回创作</button><label>复制与写入格式 <select id="format2"><option>分层排版</option><option hidden>自由模板</option><option>逐项标题</option><option>混合式</option><option>条目式</option><option>YAML</option></select></label><span id="usage"></span></div>
 <details id="replay" hidden><summary>✧ 本局回顾 · 仅自己可见</summary><div id="replayText"></div></details>
 <details><summary>查看成稿与本地检查</summary><p id="reviewNotes" style="white-space:pre-wrap"></p><textarea id="view" rows="10" readonly></textarea></details>
 <div class="row"><small id="linkNote"></small><button id="artDraft">✧ 人设生图</button><button id="strengthen">✦ 补强角色关联</button></div><details id="revise"><summary>✎ 按意见修改 · 可多选 / AI 检查与整理</summary><div id="revList" class="row"></div><textarea id="requestEdit" rows="3" placeholder="如：保留两人初识的设定，把开场改成向他讨回押在药铺的剑。"></textarea><div class="row"><button id="editAll">全选可修改项</button><button id="editNone">取消全选</button><button id="editGo" class="go">按意见重新生成</button></div><p>将档案和当前勾选的角色、世界资料及要求发往所选 API。整理保留锁定项，先预览再采用。</p><div class="row"><select id="intent"><option>检查逻辑与重复</option><option>去重，按栏目归位</option><option>压缩至原文七成</option><option>减少文学修饰</option><option>增强辨识度</option><option>补全互动细节</option></select><button id="tidy">开始处理</button><button id="revert">撤回整理</button></div><p id="aiNotes" style="white-space:pre-wrap"></p><div id="proposed" hidden><pre id="diffs" style="white-space:pre-wrap"></pre><textarea id="compare" rows="10" readonly></textarea><button id="accept">采用候选稿</button></div></details><div class="row"><button class="go" id="save">保存至插件</button><button id="replace">替换当前 Persona</button><button id="undo">恢复上次描述</button><button id="copy">复制人设</button><button id="txt">TXT</button><button id="json">JSON</button><button id="clear">新建空白</button></div><p>编辑后可锁定保留。单项重绘会参考其余档案内容。取消勾选的锁定项也会保留。</p><div id="cards"></div><details id="failed" hidden><summary>查看未解析的回复</summary><textarea id="raw" rows="10"></textarea></details></section>
 <section id="archivePage" hidden><div class="row" id="bundleBar"><button id="exportAll">↓ 一键保存并导出</button><button id="importAll">↑ 导入备份</button><button id="restoreSetup">恢复快照</button></div><p>上方「一键保存并导出」包含设定、草稿、收藏封面、模板、文风和本地上传预设。请妥善保管。「导入备份」也可打开单份人设 JSON。</p><input hidden id="import" type="file" accept=".json"><div class="row"><input id="findSave" type="search" aria-label="搜索存档" placeholder="搜索名字、角色、标签…"><select id="saveWorld"><option value="">全部世界</option></select><select id="saveStyle"><option value="grid">卡片</option><option value="list">列表</option><option value="recent">最近使用</option></select><label><input type="checkbox" id="starsOnly">★ 只看收藏</label></div><div id="list"></div></section>
 <section id="guide" hidden>
-<div class="guideHero"><small>✦　L I F E　 A T L A S　 /　 0.2.3</small>
+<div class="guideHero"><small>✦　L I F E　 A T L A S　 /　 0.3.0</small>
 <h3>欢迎翻开人生图鉴</h3><p>今天，你想用谁的身份赴约？</p></div>
 <div class="introGuide"><p>🌙　从一页世界书、半句话，或一手命运牌出发。LifeAtlas 帮你写的是<strong>玩家自己的 Persona</strong>。让你在这个世界里有来处，也有一句能递给对方的开场白。</p>
 <div class="sepGuide">✧　CHOOSE YOUR STORY　✧</div>
 <div id="modeCards">
-<button data-help="项目与随机"><img alt="" loading="lazy"><span><small>01　·　PICK</small><b>项目选择与随机</b>想自己定几项，剩下交给骰子。<em>看随机操作 ↗</em></span></button>
-<button data-help="自由写"><img alt="" loading="lazy"><span><small>02　·　WRITE</small><b>自由写 · AI 补全</b>有灵感或半份旧稿，想把它写完整。<em>看写法示例 ↗</em></span></button>
-<button data-help="人生模拟器"><img alt="" loading="lazy"><span><small>03　·　DRAW</small><b>人生模拟器</b>先抽牌，再看看这一次会遇见谁。<em>看开局攻略 ↗</em></span></button>
+<button data-help="项目与随机"><img alt="" loading="lazy"><span><small>01　·　PICK</small><b>人设选择器</b>勾选内置细节、随机填空，或让 AI 读世界书后出选项。<em>看随机操作 ↗</em></span></button>
+<button data-help="自由写"><img alt="" loading="lazy"><span><small>02　·　WRITE</small><b>自由创作</b>有灵感或半份旧稿，想把它写完整。<em>看写法示例 ↗</em></span></button>
+<button data-help="人生模拟器"><img alt="" loading="lazy"><span><small>03　·　DRAW</small><b>人生模拟器</b>分配七项属性，六张牌挑三张，选择命运岔路。<em>看开局攻略 ↗</em></span></button>
 </div>
 <p>📖　想贴合原作？先选世界书、核对条目，再生成实时候选。想省 Token？展开「手动指定细节与随机选项」，直接用内置词条。</p>
 <p>🔖　<strong>出发前须知</strong>　开场白与最近楼层默认关闭。勾选的资料会发给所选接口。阅读指南、本地抽卡和导入模板不调用 AI。成稿请及时保存，换设备前去收藏册导出备份。</p></div>
@@ -643,21 +660,31 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
 
 <div class="row"><input id="guideQ" type="search" aria-label="搜索功能" placeholder="搜索用法，例如 头像、抽牌、NAI…"><button id="guideReset">重置</button></div>
 <div class="row" id="guideCats"></div><p role="status" id="guideCount"></p></div>
-<div id="guideList"></div></section></dialog>`;
+<div id="guideList"></div></section><section hidden id="preferences"><h3 class="step"><em>01</em>外观与阅读</h3><div id="themeBar"><button data-key="">🌰 栗子小屋</button><button data-key="astral">✦ 星轨观测站</button><button data-key="berry">♡ 莓兔甜品屋</button></div><div class="sheet"><div class="row"><label>字体<select id="typeface"><option value="auto">跟随主题</option><option value="system">系统默认</option><option value="kai">霞鹜文楷</option><option value="ma">马善政楷书</option><option value="cute">站酷快乐体</option><option value="serif">宋体 · 设备字体</option><option value="round">圆体 · 设备字体</option><option value="fang">仿宋 · 设备字体</option><option value="custom">自上传字体</option></select></label><label>页面间距<select id="density"><option value="10">紧凑</option><option value="16" selected>标准</option><option value="23">宽松</option></select></label></div>
+<p id="readDemo">雨停了。你推开旧书铺的门，柜台上那封写给你的信，还带着一点潮气。<br>LifeAtlas　0123456789</p><div class="sliders"><label>正文字号<output id="bodySizeVal"></output><input type="range" id="bodySize" min="12" max="22" value="15"></label><label>标题字号<output id="headSizeVal"></output><input type="range" id="headSize" min="16" max="30" value="20"></label><label>行距（百分比）<output id="spacingVal"></output><input type="range" id="spacing" min="125" max="220" value="165"></label><label>窗口宽度上限<output id="windowWVal"></output><input type="range" id="windowW" min="420" max="1300" value="940"></label></div><details><summary>上传自己的字体（仅本机使用）</summary><input id="fontUpload" type="file" accept=".ttf,.otf,.woff,.woff2"><p>支持 TTF、OTF、WOFF、WOFF2，最大 20 MB。新上传会替换本机的自选字体。字体文件不随备份迁移。</p><button id="forgetFont">移除自选字体</button></details><p id="fontStatus" role="status"></p></div>
+<h3 class="step"><em>02</em>悬浮入口（打开插件的小图标）</h3><div id="orbSample"></div><div class="sliders"><label>入口图标大小<output id="orbSizeVal"></output><input type="range" id="orbSize" min="32" max="120" value="60"></label><label>入口透明度（%）<output id="orbAlphaVal"></output><input type="range" id="orbAlpha" min="30" max="100" value="100"></label></div><div class="row"><label><input type="checkbox" id="orbLock">锁定位置</label><button id="orbReset">入口归位</button><button id="visualReset">恢复显示默认值</button></div>
+<h3 class="step"><em>03</em>桌宠与小游戏</h3><label><input id="autoPlay" type="checkbox" checked>等待生成时展开</label><details id="petSetup"><summary>桌宠设置</summary><div class="row"><label>昵称 <input id="petName" maxlength="10" placeholder="栗猫"></label><button id="resetBuddy">归位</button></div><p>轻点、连戳或长按抱抱，拖动可换位置。每个主题可分别取名。小游戏展开时，伙伴会移到游戏内。</p><div class="row"><select id="petType"><option value="">每次随机性格</option></select><label><input type="checkbox" id="petVisible">悬浮陪伴</label><label><input id="petFixed" type="checkbox">固定位置</label><label>大小<input id="petSize" type="range" min="50" max="180" value="87"></label></div><label><input type="checkbox" id="bubbles" checked>显示悬浮气泡</label><label>主动说话<select id="chatRate"><option value="1">偶尔</option><option value="2">安静些</option><option value="0">仅互动时</option></select></label></details>
+<h3 class="step"><em>04</em>模型与写作预设</h3><div id="connections"><div class="row">生成 API<select id="api"><option value="">当前酒馆连接</option></select><button id="sync">刷新列表</button></div><p>可选酒馆连接配置或独立 API。测试会发送一条短消息。所选资料会发给该连接，词条生成也使用它。开场和最近聊天默认关闭。</p><div id="directBox" hidden><input id="url" type="url" placeholder="服务商的 HTTPS 基址，含 /v1，或完整 chat/completions 地址"><input id="model" placeholder="模型 ID"><input id="token" type="password" autocomplete="off" placeholder="API Key（仅保留在本页，换地址会清空）"><p>仅直连可信服务。需服务端允许浏览器跨域。请先输入网址再填密钥。密钥不会写入存档。</p></div><div class="row"><button id="test">测试连接</button><span id="testStatus"></span></div><details id="presetPanel"><summary>写作预设 · 跟随酒馆 / 自选 / 上传</summary>
+<div class="row"><select id="writePreset" aria-label="写作预设"></select><button id="writerRefresh">刷新预设</button><button id="writerOpen">上传预设</button><input hidden id="writerFile" type="file" accept=".json,.txt"><button id="deleteWriter" hidden>移除上传</button></div>
+<p id="writeStatus" role="status"></p><p>用于成稿、人生模拟器开局和改稿。启用的预设文字会发送给所选写作接口，每批会增加用量。参数按接口能力应用。只在插件内生效，不切换聊天或模型。</p>
+<details><summary>核对提示词与参数</summary><pre id="writePreview"></pre></details></details></div>
+<details id="mediaSettings"><summary>识图与绘图模型（按需设置）</summary><p>识图方式会同步到首页「参考 User 头像」。独立识图使用设置中的独立 API。</p><select id="visionPick"></select><h3>绘图服务</h3><div class="row"><select id="artService" aria-label="绘图服务"><option value="naiST">NovelAI · NAI 酒馆密钥</option><option value="nai">NovelAI · NAI 令牌直连</option><option value="banana">Nano Banana · Google Gemini</option><option value="sf">硅基流动</option><option value="openai">OpenAI</option><option value="compatible">自定义 · OpenAI 兼容</option><option value="local">本机 · Stable Diffusion WebUI</option></select><select id="artPreset" aria-label="常用绘图模型"></select></div><p id="artHint"></p><div class="row"><input id="artURL" type="url" placeholder="HTTPS 基址含 /v1 或完整生图地址"><input id="artModel" placeholder="模型 ID"><input id="artKey" type="password" autocomplete="off" placeholder="专用 API Key · 本页临时使用"></div><button id="artReturn" hidden>回到画像面板</button></details>
+<h3 class="step"><em>05</em>新开页面时的偏好</h3><p>下面的偏好自动保存，刷新后生效。选择跟随当前角色只能读取角色资料，默认不含开场白。若打开聊天参考，生成时会发送选中的聊天内容。</p><div class="row" id="defaultArea"></div><div class="sliders"><label>允许留空概率（%）<output id="blankRateVal"></output><input type="range" id="blankRate" min="0" max="100" value="24"></label><label>关闭非基础栏目概率（%）<output id="offRateVal"></output><input type="range" id="offRate" min="0" max="100" value="22"></label></div><p>概率仅在首页勾选相应开关时生效。连接密钥只在本页使用。</p><button id="backCreate">返回人生创作</button></section></dialog>`;
   const $ = (id) => root.getElementById(id),
     dialog = root.querySelector('dialog'),
     tabs = [...root.querySelectorAll('nav button')];
   function tab(n) {
     if(n!==0&&playing&&!paused)(skin?pauseMini(true):pause(true));
     $('petArea').hidden=n!==0;
-    $('themeBar').hidden=n!==0;
+    $('themeBar').hidden=n!==4;
+    dialog.dataset.tab=String(n);
     if(!$('artPanel').hidden)$('resumePainting').hidden=false;
     $('artPanel').hidden=true;
     tabs.forEach((b, i) => b.classList.toggle('on', i === n));
     root.querySelectorAll('section').forEach((s, i) => (s.hidden = i !== n));
     dialog.scrollTop = 0;
-    if(n===3||n===2){
-      dialog.scrollTop=Math.max(0,$(n===3?'guide':'archivePage').getBoundingClientRect().top-dialog.getBoundingClientRect().top-root.querySelector('nav').offsetHeight-dialog.clientTop);
+    if(n===3||n===2||n===4){
+      dialog.scrollTop=Math.max(0,$(n===4?'preferences':n===3?'guide':'archivePage').getBoundingClientRect().top-dialog.getBoundingClientRect().top-root.querySelector('nav').offsetHeight-dialog.clientTop);
     }
   }
   const msg = (t) => ($('msg').textContent = t);
@@ -665,32 +692,39 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
   $('close').onclick = () => dialog.close();
   // Guide entries use the same controls as the workbench. Jumping never starts an API call.
   const guideEntries=[
-    ['起步','第一次用，先做什么？','选世界观和题材，检查「生成 API」。选一种创作方式，点「预览条件」核对取材，再生成人设。成稿在「人物档案」，满意后点「保存至插件」。','选创作方式',0,'entryMode'],
-    ['起步','三种创作方式怎么选？','想自己挑细节，用「项目选择与随机」。手里有几句设定或一份旧稿，用「自由写」选模板再粘贴。想直接开局，用「人生模拟器」一键抽牌。姓名可留空让模型自拟。','去选模式',0,'entryMode'],
+    ['实操','第一次玩，怎样用最少的操作拿到人设？','选「人设选择器」→ 选世界与题材 → 写一句要求，例如“我替师兄保管了一封不能拆的信” → 点「帮我填空白」。展开看看结果，把不喜欢的改掉，再点「生成人设」。填空用现有选项，最后生成正文才会请求模型。','去填空',0,'randomNow'],
+    ['实操','怎样让选项里出现这张卡独有的门派？','先勾选世界书并读取，或粘贴你需要的片段。核对资料提示，再点「让 AI 出选项」。例如世界书有靠修补灵舟谋生的外门弟子，新的职业、技能就有机会出现灵舟修补相关内容。你可以跨栏混选，也可以再点「帮我填空白」。出选项和最后写正文是两次独立请求。','生成前先看资料',0,'sources'],
+    ['实操','已经有人设，怎样保住原来的关系？','切到自由创作，贴入原稿，把必须保留的事实和允许改写的部分分开写。例如“保留与掌柜的师徒关系，只补两人失散的三年，别安排重逢”。选好排版和篇幅再补全。','切换创作方式',0,'choices'],
+    ['实操','模拟器的属性、卡片和事件怎么一起玩？','先选世界，再看七项属性。从六张牌里挑三张，读清代价再选事件。比如身手出众、家底薄，又欠人情，遇上运送贵重物品的委托，就有了冒险接单的理由。属性提供处境线索，性格仍有变化空间。想自己选就点「按这手牌生成」，想从头交给运气就点「一键抽牌并生成」。','看三种模式',0,'choices'],
+    ['实操','入口和桌宠哪个会挡住聊天？','酒馆页面上的圆图是入口，拖到边缘后可锁定。插件里陪你写人设的是桌宠，大小、显示与位置可单独调整。只想关掉等待时的游戏，取消「等待生成时展开」即可。','调整入口',4,'orbSize'],
+    ['实操','换设备后自己的字体去哪了？','内置三款中文字体随插件安装。设备字体取决于系统，缺字时自动回退。上传字体只保留在当前浏览器，导出备份不含字体文件，换设备后请重新上传。','预览字体',4,'typeface'],
+
+    ['起步','第一次用，先做什么？','选世界观和题材，检查「生成 API」。选一种创作方式，点「查看生成条件」核对取材，再生成人设。成稿在「人物档案」，满意后点「保存至插件」。','选创作方式',0,'entryMode'],
+    ['起步','三种创作方式怎么选？','想自己挑细节，用「人设选择器」。手里有几句设定或一份旧稿，用「自由写」选模板再粘贴。想直接开局，用「人生模拟器」一键抽牌。姓名可留空让模型自拟。','去选模式',0,'entryMode'],
     ['起步','连接、费用与隐私','沿用当前酒馆、选择连接配置，或填独立的 OpenAI 兼容地址和模型。测试连接只验证文本。内置选项、掷点、普通抽卡与搜索免费在本地进行。实时选项、摘要、成稿、改稿、读图和绘图可能分次计费。取消后服务端仍可能计费。','检查生成 API',0,'api'],
     ['起步','写作预设 · 跟随、选择、上传','在生成 API 下展开写作预设。默认跟随当前酒馆，也能从已有列表选择，或上传酒馆 JSON 和 TXT。看「核对提示词与参数」确认实际启用内容。温度、Top P、频率与存在惩罚、输出上限按接口能力生效。不会更改聊天预设。','查看写作预设',0,'presetPanel'],
     ['起步','预设和个人模板有什么区别？','写作预设控制 AI 的写法与采样，作用于开局、成稿和修改。个人模板记住项目与栏目。测试连接、预读摘要、候选选项、视觉描述和生图不会附加写作预设。预设过长时可选「仅用插件指令」。','管理预设',0,'presetPanel'],
-    ['取材','先读世界书，再生成适配选项','在「连接与取材」勾选世界书，读取角色主书、手选书、导入 JSON 或粘贴资料。核对条目后，在项目模式点「实时生成选项」。每小项可请求 6、10 或 16 个候选，实际数量由模型决定，可跨项搭配。想省额度就用内置选项。','选择取材',0,'sources'],
+    ['取材','先读世界书，再生成适配选项','在「参考资料」勾选世界书，读取角色主书、手选书、导入 JSON 或粘贴资料。核对条目后，在选择器模式点「让 AI 出选项」。每小项可请求 6、10 或 16 个候选，实际数量由模型决定，可跨项搭配。想省额度就用内置选项。','选择取材',0,'sources'],
     ['取材','世界书太长，如何节省 token？','先筛选当前地点、时间和有关人物。点「整理已选条目」可生成本页摘要，核对后再复用。严格模式仍用全文。原书有更新要重新读取。摘要可能省略关系和禁忌。','选择资料',0,'sources'],
     ['取材','让开局和 Char、NPC 有交集','选参考角色，勾选角色卡和有关的世界书条目，开启 NPC 关系网。写一句未完成的事，例如「我替他保管的信，昨夜被人拆过」。检查初遇和可接话的行动。关联太弱可在档案点「补强角色关联」。','查看参考角色',0,'char'],
-    ['模板与输出','展开、融合与人生经历','在项目模式按大类设定输出。展开会分条，融合会合写，也可以跟随全局。分期随年龄与世界观变化。想参与剧情可以选逐阶段确认或每阶段三选一。更改合并方式前，先解锁涉及的档案项。','查看设定',0,'entryMode'],
-    ['模板与输出','个人模板与成人栏目','项目模式下可把常用选择另存成个人模板。成人偏好默认关闭，只在项目模式中提供，需确认相关人物均为成年人且自愿。导出或分享前请核对所选内容。','查看项目设置',0,'entryMode'],
-    ['起步','四个页面，各处理什么？','① 人生设定负责取材、挑选、抽卡与生成。② 人物档案是可编辑的草稿，能锁定、局部重写、检查和复制。③ 收藏册存放已保存的人设，最上方可迁移整个工作区。④ 使用指南可搜按钮名。点下方跳转只会定位界面。','回到起点',0,'entryMode'],
+    ['模板与输出','展开、融合与人生经历','在选择器模式按大类设定输出。展开会分条，融合会合写，也可以跟随全局。分期随年龄与世界观变化。想参与剧情可以选逐阶段确认或每阶段三选一。更改合并方式前，先解锁涉及的档案项。','查看设定',0,'entryMode'],
+    ['模板与输出','个人模板与成人栏目','选择器模式下可把常用选择另存成个人模板。成人偏好默认关闭，只在选择器模式中提供，需确认相关人物均为成年人且自愿。导出或分享前请核对所选内容。','查看项目设置',0,'entryMode'],
+    ['起步','五个页面，各处理什么？','① 人生创作负责取材、挑选、抽卡与生成。② 人物档案是可编辑的草稿，能锁定、局部重写、检查和复制。③ 收藏册存放已保存的人设，最上方可迁移整个工作区。④ 使用指南可搜按钮名。⑤ 设置管理模型、预设、主题、字体、悬浮入口和新开页面的偏好。点下方跳转只会定位界面。','回到起点',0,'entryMode'],
     ['起步','熟悉这个世界，需要读多少资料？','只想试玩法，用内置题材就能选词和掷骰。想认识当前角色，勾选角色卡。需要当地组织、称谓或 NPC，再勾选世界书并挑出相关条目。接续已经游玩的剧情，最后单独选开场和后续楼层。','核对取材',0,'sources'],
     ['取材','世界观、题材和叠加设定怎么搭？','世界观决定时代、身份和生活细节。题材再缩小范围，例如修仙里的散修靠坊市、采药或护送谋生。叠加设定可多选，如「古风 → 市井 ＋ 重生」。切换前保存重要设定，重看锁定项和手填内容是否仍然适用。','选择世界',0,'preset'],
     ['取材','不想读任何楼层，能只参考人物吗？','可以。勾「角色卡」，把开场白设成「不读取开场白」，关闭最近聊天。角色卡只取姓名、描述、性格和场景。若场景本身写了开局剧情，仍可能影响结果。要完全避开卡片内容，可取消角色卡选项。','设置开场来源',0,'introSource'],
     ['取材','卡片原文、当前开场和后续消息','原始开场来自参考角色卡。当前开场取聊天窗口排除系统消息后的首条角色发言，适合已切换开场的情况。勾「最近聊天」再选 0–50 条，排除系统消息和首条角色开场。开头若是玩家发言就保留。选 0 不带后续楼层。','调整楼层',0,'introSource'],
-    ['取材','当前 Persona 和我的要求','当前 Persona 会把酒馆中的玩家资料交给写作模型，适合延续旧设定。「我的要求」给项目模式添加硬条件，例如「与掌柜初次见面，别替我写成恋人」。想从零开始，取消当前 Persona，查看是否还有已填项或锁定档案。','检查来源',0,'sources'],
+    ['取材','当前 Persona 和我的要求','当前 Persona 会把酒馆中的玩家资料交给写作模型，适合延续旧设定。「我的要求」给选择器模式添加硬条件，例如「与掌柜初次见面，别替我写成恋人」。想从零开始，取消当前 Persona，查看是否还有已填项或锁定档案。','检查来源',0,'sources'],
     ['取材','关联强度与剧情线索','选独立人生可把重心留给个人目标。轻度关联适合初见，深度关联可从旧事入手，命运纠葛会寻找双方都要解决的问题。开启未完成的事、潜在矛盾或关系突破口，让角色有下一步可做。','调整关联',0,'relation'],
-    ['项目与随机','🎲 新手路线 · 只定三件事','先选世界和题材，输入年龄。展开「手动指定细节与随机选项」，挑一项身份、一项性格和一个相遇方式。满意的点 ◇ 锁定，再点「随机补全」。展开「实际输出清单」核对栏目，最后点「生成人设」。姓名留空会由 AI 取名。','选择项目模式',0,'entryMode'],
-    ['项目与随机','哪里找内置词条？','切回「项目选择与随机」。在实时选项按钮下面，打开写有内置候选数量的收纳栏，再点分组标题。每小项能下拉、手写或单独掷骰。有些项目支持逐项多选。小项勾选决定哪些细节能用，输出清单决定哪些栏目会写。','查看手动选项',0,'quick'],
-    ['项目与随机','先读世界书，生成可以混搭的新选项','先在取材里选书、读取、勾选相关条目，再点「实时生成选项」。模型按小项分批返回候选，不会直接出稿。只缺外貌就用该组的「本组实时选项」。每项请求 6、10 或 16 个，实际数量可能更少。想让随机也抽到本地词条，生成前勾「随机时混入内置词条」。','检查候选设置',0,'poolSize'],
-    ['项目与随机','随机补全、补全已选项和重抽未锁细节','前两个是同一个功能的不同入口，只填已开启且在输出清单里的空项。「重抽未锁细节」会替换已有内容，包括没锁的手写项。想保留的先点 ◇ 变成 ◆。这几步本地进行，满意后再生成正文。','到随机区',0,'randomNow'],
+    ['项目与随机','🎲 新手路线 · 只定三件事','先选世界和题材，输入年龄。展开「手动指定细节与随机选项」，挑一项身份、一项性格和一个相遇方式。满意的点 ◇ 锁定，再点「帮我填空白」。展开「实际输出清单」核对栏目，最后点「生成人设」。姓名留空会由 AI 取名。','选择选择器模式',0,'entryMode'],
+    ['项目与随机','哪里找内置词条？','切回「人设选择器」。在「让 AI 出选项」下方，打开写有内置候选数量的收纳栏，再点分组标题。每小项能下拉、手写或单独掷骰。有些项目支持逐项多选。小项勾选决定哪些细节能用，输出清单决定哪些栏目会写。','查看手动选项',0,'quick'],
+    ['项目与随机','先读世界书，生成可以混搭的新选项','先在取材里选书、读取、勾选相关条目，再点「让 AI 出选项」。模型按小项分批返回候选，不会直接出稿。只缺外貌就用该组的「只为这一组出选项」。每项请求 6、10 或 16 个，实际数量可能更少。想让随机也抽到本地词条，生成前勾「随机时混入内置词条」。','检查候选设置',0,'poolSize'],
+    ['项目与随机','帮我填空白和重抽未锁细节','「帮我填空白」只填已开启且在输出清单里的空项。「重抽未锁细节」会替换已有内容，包括没锁的手写项。想保留的先点 ◇ 变成 ◆。这几步本地进行，满意后再生成正文。','到随机区',0,'randomNow'],
     ['项目与随机','只想换一处，或者只换一整组','点单项旁的 ⚄ 只换这一项。点组内「只补空白」保留这组已有内容，「整组重抽」重新挑选这组未锁的内容。组内操作可以先准备尚未列入输出的细节，最后记得核对清单。','查看分组',0,'quick'],
     ['项目与随机','随机留空和随机关闭，有什么区别？','留空时小项仍开启，成稿可以由模型补写。随机关闭会跳过部分非基础栏目或小项，减少不必要的细节。想尽量填满就取消两项。点「恢复随机关闭项」只重开这次随机关掉的内容，不会替你打开原本手动关闭的项目。','查看开关',0,'randomBlank'],
-    ['项目与随机','抽坏了，怎么退回去？','① 撤销随机，倒回上一步，最多保留 30 步。② 回到随机前，恢复本轮第一次随机之前的输入、开关和候选，之后的手改也会撤销。③ 恢复原始选项，只还原内置下拉，不清空已填内容。三者均不回滚成稿，切换题材前请先完成撤销。','回到随机区',0,'randomNow'],
+    ['项目与随机','抽坏了，怎么退回去？','① 撤销上一步，倒回上一步，最多保留 30 步。② 回到随机前，恢复本轮第一次随机之前的输入、开关和候选，之后的手改也会撤销。③ 恢复内置选项，只还原内置下拉，不清空已填内容。三者均不回滚成稿，切换题材前请先完成撤销。','回到随机区',0,'randomNow'],
     ['项目与随机','◆ 锁细节和锁成稿不同','设定里的 ◆ 防止本地重抽动到这个输入。人物档案里的锁定用于保留写好的正文。切换输出结构时若找不到锁定的旧标题，请先解锁或把原标题加回模板。','前往设定',0,'entryMode'],
-    ['自由写','✎ 最短路线 · 一句话也能开始','选「自由写 · AI 补全」，选精简、完整或同题材的个人模板。粘贴人设草稿，或者只写想保留的事实。最后选文风、字数和排版，点「按要求补全人设」。项目页的姓名、年龄、掷骰结果不会自动带过来。','选择自由写',0,'entryMode'],
+    ['自由写','✎ 最短路线 · 一句话也能开始','选「自由创作」，选精简、完整或同题材的个人模板。粘贴人设草稿，或者只写想保留的事实。最后选文风、字数和排版，点「按要求补全人设」。项目页的姓名、年龄、掷骰结果不会自动带过来。','选择自由写',0,'entryMode'],
     ['自由写','示例 · 四句话给角色留出戏','身份「渡口的代笔人，二十六岁」。反常之处「给别人写了七年家书，偏偏不拆自己的」。关系「我认得船上的人，他还没认出我」。要求「别揭开离乡缘由，只写一个他能接话的动作」。有既定人名和世界规则时也写进去。','去写要求',0,'brief'],
     ['自由写','自由写和自由模板能一起用吗？','自由写决定从哪儿取得人物内容。自由模板决定最后长什么样。你可以在自由写里放旧稿，再用自由模板规定栏目。只想借用旧稿的结构时，把它放到模板导入区，别放进自由写正文。','导入结构',0,'designPanel'],
     ['人生模拟器','✦ 一键开局 · 想直接拿到成稿','选世界和题材，切到人生模拟器。选好文风、字数和模板。需要原作背景就勾开局预读并确认已选条目。点「一键抽牌并生成」，会重掷七项属性、重新选三张牌和一条岔路，随后先构思再写成稿。已经挑好手牌就用「按这手牌生成」。','选择模拟器',0,'entryMode'],
@@ -703,7 +737,7 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
     ['模板与输出','如何上传已有格式？','在「自由模板与文风」点上传自由模板。用 UTF-8 的 TXT、Markdown、简单缩进式 YAML 或 JSON，也可手填。粘贴示例后点「提取标题」。检查缩进，删掉角色名、正文和专属兴趣，再保存。只需标题时，每行一项，子项向右缩进两个空格。','打开导入',0,'designPanel'],
     ['模板与输出','模板和勾选怎么一起用？','模板负责顺序和层级，项目页里选的发色、眼型等作为五官的写作条件。模板中的空白栏目会由模型补写，不想写就从模板移除。没有对应位置的内置项目，可选融入相近栏目、追加到末尾或跳过。切回内置模板即可找回原来的展开、融合和分期控制。','查看模板',0,'designPanel'],
     ['模板与输出','文风、模板和酒馆预设怎么区分？','文风管句子，比如「少评价，多写小动作」。上传 TXT、Markdown 或含 style、文风、text 或 prompt 的 JSON，确认后进入自定义文风框。模板管栏目结构，酒馆预设管额外提示与采样。文风可单独换，无须重做模板。','添加文风',0,'designPanel'],
-    ['模板与输出','篇幅、分期和预览','正文目标字数约束整份档案，单项字数分配详略。总字数与 Token 目标同时存在时按较小者调整。内置项目模式可整份写、逐阶段确认或每阶段三选一。分段会多次请求模型。「预览条件」能检查项目与自由写的提示，模拟器预览展示手牌和所选对话。','核对条件',0,'preview'],
+    ['模板与输出','篇幅、分期和预览','正文目标字数约束整份档案，单项字数分配详略。总字数与 Token 目标同时存在时按较小者调整。内置选择器模式可整份写、逐阶段确认或每阶段三选一。分段会多次请求模型。「查看生成条件」能检查项目与自由写的提示，模拟器预览展示手牌和所选对话。','核对条件',0,'preview'],
     ['档案','保存、复制、替换 Persona 有什么区别？','保存至插件会将当前版本放入收藏册。复制人设使用当前排版。替换当前 Persona 会更改酒馆里的玩家描述，先看清身份。若替换后未再次修改，可尝试恢复上次描述。文字交流用 TXT，想导回编辑请留 JSON。','去收藏册',2,'findSave'],
     ['栏目速查','身份与来历 · 世界观专属 · 题材细节','身份回答「我是谁，靠什么生活」。世界观专属补上当地制度和生存条件，题材细节把范围收窄到眼前处境。比如散修可以在坊市谋生，靠修复旧法器换灵石。想精简就留身份和一件正在做的事。','去看项目',0,'fields'],
     ['栏目速查','叠加设定 · 让额外规则落地','在世界观上加入额外规则。例如重生提供前世遗憾和记忆保留，兽人可设种属与兽化表现。先想清规则怎样改变一次选择，再决定需要多少条。多个叠加设定会增加可选项和提示长度。','查看叠加设定',0,'mods'],
@@ -733,7 +767,7 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
   function drawHelp(){
     const query=$('guideQ').value.trim().toLowerCase().split(/\s+/);
     const box=$('guideList');
-    const roles={'起步':'🌱','取材':'📚','项目与随机':'🎲','自由写':'✎','人生模拟器':'🃏','模板与输出':'✧','栏目速查':'▤','看图':'🖼','绘图':'🎨','档案':'📔','陪伴':'🐾'};
+    const roles={'实操':'✦','起步':'🌱','取材':'📚','项目与随机':'🎲','自由写':'✎','人生模拟器':'🃏','模板与输出':'✧','栏目速查':'▤','看图':'🖼','绘图':'🎨','档案':'📔','陪伴':'🐾'};
     box.replaceChildren();
     for(const chip of $('guideCats').children){
       chip.classList.toggle('on',chip.textContent===guideCat);
@@ -754,9 +788,9 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
         if(required&&$('entryMode').value!==required){
           $('entryMode').value=required;$('entryMode').onchange();
         }
-        tab(page);
-        let el=$(target);
-        if(el?.closest('[hidden]'))el=$('entryMode');
+        tab($(target)?.closest('#preferences')?4:page);
+        let el=$(target==='entryMode'?'choices':target==='play'?'openPlay':target);
+        if(el?.closest('[hidden]'))el=$('choices');
         if(!el)return;
         for(let a=el;a&&a!==dialog;a=a.parentElement)if(a.tagName==='DETAILS')a.open=true;
         requestAnimationFrame(()=>{
@@ -792,6 +826,13 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
       $(id).append(l);
       return c;
     });
+  }
+  for(const [id,title] of [['entryMode','创作方式'],['prose','文风'],['format','排版'],['introSource','开场白'],['charBase','角色卡'],['bookBase','世界书'],['chatBase','聊天楼层'],['wordBase','目标字数']]){
+    const el=document.createElement('select'),wrap=document.createElement('label');
+    el.id='default_'+id;wrap.append(title,el);$('defaultArea').append(wrap);
+    if($(id)){for(const o of $(id).options)if(o.value!=='自定义')el.add(new Option(o.text,o.value));}
+    else for(const x of id==='charBase'?['跟随当前角色','关闭']:id==='wordBase'?['不限','600','1200','1800','2500']:id==='chatBase'?['关闭','5','10','20','50']:['关闭','开启'])el.add(new Option(x,x));
+    if(id==='prose')el.value='混合式';
   }
   const s = checks('sources', sources),
     f = checks('fields', fields);
@@ -1567,13 +1608,17 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
     }
     $('freeBox').hidden=!free;
     $('chosenBox').hidden=free;
-    const holder=$(free?'freeStyle':'styleHome');
-    if($('styleBlock').parentElement!==holder)holder.append($('styleBlock'));
+    $('pickStart').hidden=free;$('freeStart').hidden=sim||!free;
+    for(const b of $('choices').children)b.setAttribute('aria-pressed',String(b.dataset.mode===$('entryMode').value));
+    $('summaryLine').textContent=[current,topic,sim?'按当前手牌写作':free?'按原文补全':$('total').textContent,$('budget').value?'约 '+$('budget').value+' 字':'', '生成正文会调用 AI'].filter(Boolean).join(' · ');
     $('template').hidden=$('saveT').hidden=$('delT').hidden=free||!!selectedPaper();
     s[4].parentElement.hidden=free;
     $('run').textContent=sim?'✦ 按这手牌生成':free?'✦ 按要求补全人设':'✦ 生成人设';
     if(free)$('freeList').textContent='输出栏目 · '+[...freePlan().plan.keys()].join(' · ');
   }
+  $('manual').onclick=()=>{$('manualBox').open=true;$('manualBox').scrollIntoView({block:'start'});};
+  for(const b of $('choices').children)b.onclick=()=>{$('entryMode').value=b.dataset.mode;$('entryMode').onchange();};
+  $('openPlay').onclick=()=>{$('play').click();};
   $('entryMode').onchange=()=>{freeTemplates();refresh();};
   $('bookSim').onchange=()=>{s[1].checked=$('bookSim').checked;if(s[1].checked&&$('lore').value.startsWith('忽略'))$('lore').selectedIndex=0;refresh();};
   $('spin').onclick=()=>simSpin();
@@ -1878,7 +1923,7 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
         refresh();
       };
 
-    $('randomNow').onclick=$('fill').onclick=()=>randomize();
+    $('randomNow').onclick=()=>randomize();
 
     for (const [title, items] of groups) {
       const box = document.createElement('details'),
@@ -1890,7 +1935,7 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
       const actions = document.createElement('div');
       actions.className = 'row rolls';
       actions.append(
-        button('✧ 本组实时选项',()=>liveOptions(title)),
+        button('✧ 只为这一组出选项',()=>liveOptions(title)),
         button('🎲 只补空白', () => randomize(false,title)),
         button('整组重抽', () => randomize(true,title)),
       );
@@ -2137,7 +2182,7 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
     $('recover').hidden=!skippedSwitches.size;
     if(!historyQ.length){firstRandom=null;$('preRandom').hidden=true;}
     $('undoRand').disabled=!historyQ.length;syncToggles();refresh();
-    msg('已撤销随机，已生成的档案不变');
+    msg('已撤销上一步，已生成的档案不变');
   }
   $('preRandom').onclick=()=>{
     if(!firstRandom||!confirm('恢复本轮第一次随机前的填写和开关？之后的手动修改也会撤销，已生成档案保留。'))return;
@@ -2174,7 +2219,7 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
     const protect=new Set(quick.filter(q=>(q[1].pinned||q[1].value.trim())&&included(q[2],q[4])).map(q=>q[0]));
     const closed=new Set();
     if(!title&&$('randomOff').checked){
-      for(const i of indices(f))if(!essential.has(i)&&!protect.has(i)&&i!==31&&Math.random()<.22){
+      for(const i of indices(f))if(!essential.has(i)&&!protect.has(i)&&i!==31&&Math.random()<+$('offRate').value/100){
         skipSwitch(f[i]);closed.add(i);
       }
     }
@@ -2182,10 +2227,10 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
       const [i,input,label,opts]=q;
       if(input.pinned||closed.has(i)||!i||(!replace&&input.value.trim())||!opts.length||stages.includes(i))continue;
       const optional=!optionalSkip.has(label)&&!(essential.has(i)&&quick.filter(x=>x[0]===i&&included(x[2],x[4])).length===1);
-      if(optional&&!essential.has(i)&&!input.value.trim()&&$('randomOff').checked&&Math.random()<.14){
+      if(optional&&!essential.has(i)&&!input.value.trim()&&$('randomOff').checked&&Math.random()<+$('offRate').value/160){
         skipSwitch(slots.get(label));continue;
       }
-      if(optional&&$('randomBlank').checked&&Math.random()<.24){
+      if(optional&&$('randomBlank').checked&&Math.random()<+$('blankRate').value/100){
         input.value='';input.oninput();continue;
       }
       rollGroup(q[4],replace,!title,q);
@@ -2254,7 +2299,7 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
         }
       }
       if(!result.length)throw Error('没有可用候选，原选项已保留');
-      recordRandom();for(const [q,vals] of result)installChoices(q,vals);
+      recordRandom();for(const [q,vals] of result)installChoices(q,vals);$('manualBox').open=true;
       note.textContent='已更新 '+result.length+' 个下拉框 · 自由混选，手填内容保留。'+(short?short+' 项无回复，沿用原选项。':'');
       msg(note.textContent);
     }catch(e){note.textContent=e.message;msg(e.message);}
@@ -2306,6 +2351,7 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
   $('weather').onchange=()=>{grove.dataset.mode=$('weather').value;best=records[$('weather').value];meter();};
   best=records.calm;
   function react(event){
+    if(event===1&&($("chatRate").value==="0"||($("chatRate").value==="2"&&Math.random()<.5)))return;
     const greetings=skin==='astral'?['靠近我一点，一起看流星。','星图我已经看过了，跟紧我。','星舰就位，准备出发！','那颗星星……好像在打哈欠。','这次猜猜谁会先撞到陨石？','别把引力井当成停机坪。','我能当你的领航员吗？','各位乘客，星际航班即将启程！']:
       ['我给你留了最甜的那一颗。','只是顺便给你切了块蛋糕。','围裙系好，开工！','奶油枕头……可以睡吗？','猜猜谁偷吃了一颗草莓？','别把这盘水果堆成山。','我来摆盘，可以吗？','甜品大赛，现在开幕！'];
     say(skin&&event===1?greetings[moods.indexOf(mood)]:mood[event]);
@@ -2981,7 +3027,7 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
     $('sourceHint').textContent=(s[0].checked?'对话角色 · '+(ch?.name||ch?.data?.name||'请选择角色卡'):'角色卡未勾选')+'　'+(s[1].checked&&!$('lore').value.startsWith('忽略')?'世界书 · '+(loaded||($('extra').value.trim()?'粘贴资料':'待读取')):'如需关联 NPC，请勾选并读取世界书。');
   }
   function show() {
-    if(!sourceSet&&!draft.length&&!$('char').value&&!$('template').value)s[0].checked=!!linked(ctx()||{});
+    if($('default_charBase').value!=='关闭'&&!sourceSet&&!draft.length&&!$('char').value&&!$('template').value)s[0].checked=!!linked(ctx()||{});
     indicateCard();
     if (!dialog.open){dialog.showModal();mood=chooseMood();pokes=0;placeBuddy();if(!floating.hidden)react(1);}
     if (!busy) catalogs().catch((e) => msg(e.message));
@@ -2995,8 +3041,8 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
   } catch {}
   const limit = (v) => Math.max(0, Math.min(1, v));
   function place() {
-    orb.style.left = 8 + limit(pos[0]) * Math.max(1, innerWidth - 76) + 'px';
-    orb.style.top = 12 + limit(pos[1]) * Math.max(1, innerHeight - 96) + 'px';
+    orb.style.left = 8 + limit(pos[0]) * Math.max(1, innerWidth - orb.offsetWidth - 16) + 'px';
+    orb.style.top = 12 + limit(pos[1]) * Math.max(1, innerHeight - orb.offsetHeight - 24) + 'px';
   }
   place();
   window.addEventListener('resize', place);
@@ -3010,10 +3056,11 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
     const dx = e.clientX - drag.x,
       dy = e.clientY - drag.y;
     if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+    if($('orbLock').checked){drag.moved=true;return;}
     drag.moved = true;
     pos = [
-      limit(drag.origin[0] + dx / Math.max(1, innerWidth - 76)),
-      limit(drag.origin[1] + dy / Math.max(1, innerHeight - 96)),
+      limit(drag.origin[0] + dx / Math.max(1, innerWidth - orb.offsetWidth - 16)),
+      limit(drag.origin[1] + dy / Math.max(1, innerHeight - orb.offsetHeight - 24)),
     ];
     place();
   };
@@ -5012,7 +5059,7 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
     }
   }
   action('destiny',()=>{simSpin(true);return generate(null,true);});
-  action('fateRun',()=>generate(null,true));
+
   action('run', () => generate(null,simMode()));
   function button(title, fn) {
     const b = document.createElement('button');
@@ -5027,7 +5074,7 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
     resetTools();
     $('cards').replaceChildren();$('revList').replaceChildren();
     $('artDraft').hidden=!draft.length;
-    if (!draft.length) $('cards').textContent = '还没有档案，请先在「人生设定」中生成。';
+    if (!draft.length) $('cards').textContent = '还没有档案，请先在「人生创作」中生成。';
     let lastHeading='';
     draft.forEach((x) => {
       const heading=x.layoutPath?.slice(0,-1).join('  /  ')||'';
@@ -5050,7 +5097,7 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
       };
       if (x.fixed) {
         t.readOnly = true;
-        row.append(b, '随人生设定更新');
+        row.append(b, '随人生创作更新');
         card.append(row, t);
         $('cards').append(card);
         return;
@@ -5303,7 +5350,7 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
       setTimeout(() => URL.revokeObjectURL(link.href), 30000);
     });
   // Bundles contain only the authoring state. Never serialize the API forms or the Persona undo buffer.
-  const backupControls=['entryMode','outline','brief','wish','count','poolSize','blend','sizePreset','randomBlank','randomOff','network','unfinished','friction','opening','vary','autoPlay','weather','petType','petVisible','petFixed','petSize','petName','format2','faceMode'];
+  const backupControls=[...Array.from($('preferences').querySelectorAll('#defaultArea select,.sliders input,#orbLock,#typeface,#density,#bubbles,#chatRate'),x=>x.id),'entryMode','outline','brief','wish','count','poolSize','blend','sizePreset','randomBlank','randomOff','network','unfinished','friction','opening','vary','autoPlay','weather','petType','petVisible','petFixed','petSize','petName','format2','faceMode'];
   const localKeys=['LifeAtlas.cat12','laPetastral','laPetberry','laBest2astral','laBest2berry','LifeAtlas.orb.3','lifePetPrefs16'];
   const idsToSave=()=>Object.fromEntries(backupControls.filter(k=>$(k)).map(k=>[k,$(k).type==='checkbox'?$(k).checked:$(k).value]));
   function snapshot16(){
@@ -5391,7 +5438,7 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
     }
     draft=active.draft;recipe=active.recipe||null;
     $('artPanel').hidden=$('resumePainting').hidden=true;artRow=null;
-    reloadWriter(u.writer);faceModeUI();refresh();render();list();
+    saveDisplay();reloadWriter(u.writer);faceModeUI();refresh();render();list();
     closeGame();cancelAnimationFrame(frame);playing=paused=false;switchSkin(u.skin,true);
     try{const xy=JSON.parse(localStorage.getItem(positionKey));if(Array.isArray(xy)&&xy.every(Number.isFinite)){pos=xy;place();}}catch{}
     try{
@@ -5535,12 +5582,12 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
   function faceModeUI(){
     const mode=$('faceMode').value;
     $('faceHint').textContent={
-      inline:'确认只选定图片。写外貌时，预览图会随本批资料发给上方写作连接。需支持图片的酒馆聊天补全或独立 API。',
+      inline:'确认只选定图片。写外貌时，预览图会随本批资料发给设置中的写作连接。需支持图片的酒馆聊天补全或独立 API。',
       st:'确认后立即将图片发给酒馆配置的多模态图像描述服务。核对文字后再写作。',
-      direct:'确认后立即将图片发给上方独立 API 的视觉模型。得到文字后可切回原写作连接。',
+      direct:'确认后立即将图片发给设置中的独立 API 的视觉模型。得到文字后可切回原写作连接。',
       notes:'不发图片。填写文字并勾选下方参考开关即可。'
     }[mode];
-    $('faceConfirm').hidden=mode==='notes';
+    $('visionPick').value=mode;$('faceConfirm').hidden=mode==='notes';
     $('faceConfirm').textContent=mode==='inline'?'确认使用此图':'确认并识别外貌';
     $('faceConfirm').disabled=faceBusy||$('faceImg').hidden;
   }
@@ -5670,6 +5717,7 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
   const naiService=s=>s==='nai'||s==='naiST';
   function artConfig(){
     const service=$('artService').value,nai=naiService(service),banana=service==='banana',st=service==='naiST';
+    $('artCurrent').textContent='当前服务 · '+$('artService').selectedOptions[0].text;
     $('artURL').value=artProviders[service][0];$('artModel').value=artProviders[service][1];
     $('artModel').hidden=service==='local';$('artKey').value='';$('artKey').hidden=st;
     $('artURL').hidden=st||nai||banana;
@@ -6259,7 +6307,7 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
   function placeBuddy(){
     const w=+$('petSize').value,h=w;
     floating.style.width=w+'px';floating.style.height=h+'px';
-    const [x,y]=buddySpot||[.94,.83];
+    const [x,y]=buddySpot||[.98,.79];
     floating.style.left=Math.round(5+x*Math.max(0,innerWidth-w-10))+'px';
     floating.style.top=Math.round(5+y*Math.max(0,innerHeight-h-10))+'px';
     floating.style.bottom=floating.style.right='auto';
@@ -6269,7 +6317,7 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
   function applyBuddyPrefs(restoring=false){
     let u={};try{u=JSON.parse(localStorage.getItem(buddyPrefs)||'{}')||{};}catch{}
     if(!restoring){
-      $('petVisible').checked=u.visible===true;$('petFixed').checked=u.fixed===true;
+      $('petVisible').checked=u.visible!==false;$('petFixed').checked=u.fixed===true;
       $('petSize').value=Number(u.size)||87;
       if(typeof u.mood==='string')petSelect.value=u.mood;
     }
@@ -6309,7 +6357,10 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
     kit.style.left=between(kit.offsetLeft,0,Math.max(0,grove.clientWidth-kit.offsetWidth))+'px';
     kit.style.top=between(kit.offsetTop,0,Math.max(0,grove.clientHeight-kit.offsetHeight))+'px';
   }
+  let idleBubble;
   function talk(text){
+    clearTimeout(idleBubble);floating.classList.remove('idle');
+    idleBubble=setTimeout(()=>{floating.classList.add('idle');$('floatSay').textContent='';},3200);
     $('petTalk').textContent=text;$('floatSay').textContent=text;
     clearTimeout(nap);floating.classList.remove('asleep');kit.classList.remove('asleep');
     nap=setTimeout(()=>{if(playing&&!paused)return;floating.classList.add('asleep');kit.classList.add('asleep');$('floatSay').textContent='Z z z …';},28000);
@@ -6357,7 +6408,7 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
     if(playing&&!initial&&!confirm('切换主题会结束当前小游戏，人设和档案将保留。继续吗？'))return;
     const opened=!$('snack').hidden;
     clearInterval(timer);cancelAnimationFrame(frame);playing=paused=false;points=chain=elapsed=0;
-    $('snack').hidden=true;skin=next;
+    $('snack').hidden=true;skin=next;paintDisplay();
     if(skin)dialog.dataset.skin=skin;else delete dialog.dataset.skin;
     const place=locations[skin],hero=skin?new URL(skin+'.png',import.meta.url):cover;
     host.style.setProperty('--cover','url("'+hero.href+'")');
@@ -6388,10 +6439,80 @@ dialog[data-skin] #snack #gameTools button{font:600 12px/1.3 system-ui;padding:4
     playState();if(opened)showGame();else if(!floating.hidden)react(1);
   }
   for(const el of $('themeBar').children)el.onclick=()=>switchSkin(el.dataset.key);
+  const viewControls=[...$('preferences').querySelectorAll('#defaultArea select,.sliders input,#orbLock,#typeface,#density,#bubbles,#chatRate,#autoPlay')],viewKey='LifeAtlas.view30';
+  const fontBundles={kai:['lxgw-wenkai','Atlas LXGW WenKai'],ma:['ma-shan-zheng','Atlas Ma Shan Zheng'],cute:['zcool-kuaile','Atlas ZCOOL KuaiLe']},attached=new Set();
+  let personalFont;
+  function paintDisplay(){
+    const value=k=>$(k).value,px=k=>value(k)+'px';
+    const f=value('typeface')==='auto'?({astral:'system',berry:'cute'}[skin]||'kai'):value('typeface');
+    if(fontBundles[f]&&!attached.has(f)){
+      const link=document.createElement('link');link.rel='stylesheet';link.href=new URL('fonts/'+fontBundles[f][0]+'.css',import.meta.url);document.head.append(link);attached.add(f);
+    }
+    const family=fontBundles[f]?.[1]||({serif:'Songti SC, SimSun, serif',round:'Yuanti SC, YouYuan, sans-serif',fang:'STFangsong, FangSong, serif',custom:'AtlasPersonal'})[f]||'system-ui';
+    dialog.style.setProperty('--family',family+',system-ui');
+    for(const k of ['bodySize','headSize','density','windowW'])dialog.style.setProperty('--'+k,px(k));
+    dialog.style.setProperty('--leading',value('spacing')/100);
+    for(const x of $('preferences').querySelectorAll('.sliders input'))$(x.id+'Val').textContent=x.value+(['spacing','blankRate','offRate','orbAlpha'].includes(x.id)?'%':' px');
+    for(const el of [orb,$('orbSample')])Object.assign(el.style,{width:px('orbSize'),height:px('orbSize'),opacity:value('orbAlpha')/100});
+    $('orbSample').style.backgroundPosition=skin?'80% 48%':'82% 18%';place();
+    $('floatSay').style.display=$('bubbles').checked?'':'none';
+    if(f==='custom'&&!personalFont)$('fontStatus').textContent='请先上传字体，暂时显示系统字体。';
+  }
+  function saveDisplay(){
+    paintDisplay();
+    try{localStorage.setItem(viewKey,JSON.stringify(Object.fromEntries(viewControls.map(x=>[x.id,x.type==='checkbox'?x.checked:x.value]))));}catch{}
+  }
+  try{
+    const prefs=JSON.parse(localStorage.getItem(viewKey)||'{}');
+    for(const x of viewControls)if(Object.hasOwn(prefs,x.id)){
+      if(x.type==='checkbox')x.checked=prefs[x.id]===true;
+      else if(!x.options||[...x.options].some(o=>o.value===prefs[x.id]))x.value=prefs[x.id];
+    }
+  }catch{}
+  for(const x of viewControls)x.addEventListener(x.type==='range'?'input':'change',saveDisplay);
+  function applyDefaults(){
+    const get=k=>$('default_'+k).value;
+    for(const k of ['entryMode','format','prose','introSource'])if(get(k))$(k).value=get(k);
+    s[0].checked=get('charBase')!=='关闭'&&!!linked(ctx()||{});s[1].checked=get('bookBase')==='开启';
+    s[2].checked=get('chatBase')!=='关闭';if(s[2].checked)$('count').value=get('chatBase');
+    $('budget').value=+get('wordBase')||'';freeTemplates();refresh();
+  }
+  $('orbReset').onclick=()=>{pos=[1,.68];place();try{localStorage.setItem(positionKey,JSON.stringify(pos));}catch{}};
+  $('visualReset').onclick=()=>{for(const x of viewControls.filter(x=>!x.closest('#defaultArea')&&!['autoPlay','chatRate','bubbles','blankRate','offRate'].includes(x.id))){
+    if(x.options)x.selectedIndex=0;else if(x.type==='checkbox')x.checked=false;else x.value=x.defaultValue;
+  }saveDisplay();};
+  $('visionPick').replaceChildren(...Array.from($('faceMode').options,x=>x.cloneNode(true)));$('visionPick').value=$('faceMode').value;
+  $('visionPick').onchange=()=>{$('faceMode').value=$('visionPick').value;$('faceMode').onchange();};
+  $('backCreate').onclick=()=>tab(0);
+  $('artCfg').onclick=()=>{tab(4);$('mediaSettings').open=true;$('mediaSettings').scrollIntoView();};
+  $('artReturn').onclick=()=>{tab(2);if(!$('resumePainting').hidden)$('resumePainting').click();};
+  function fontDB(op,data){
+    return new Promise((resolve,reject)=>{
+      const req=indexedDB.open('LifeAtlas.Type',1);
+      req.onupgradeneeded=()=>req.result.createObjectStore('local');
+      req.onerror=()=>reject(req.error);
+      req.onsuccess=()=>{
+        const db=req.result,t=db.transaction('local','readwrite'),store=t.objectStore('local'),a=op==='put'?store.put(data,1):store[op](1);
+        t.oncomplete=()=>{db.close();resolve(a.result);};t.onabort=()=>reject(t.error);
+      };
+    });
+  }
+  async function installType(file,remember){
+    if(!file)return;
+    if(file.size>20*1024*1024)throw Error('字体超过 20 MB');
+    const face=await new FontFace('AtlasPersonal',await file.arrayBuffer()).load();
+    if(personalFont)document.fonts.delete(personalFont);
+    document.fonts.add(face);personalFont=face;$('fontStatus').textContent=file.name;
+    if(remember){$('typeface').value='custom';saveDisplay();await fontDB('put',file).catch(()=>{$('fontStatus').textContent+='（仅本次有效）';});}
+  }
+  fontDB('get').then(file=>installType(file,false)).catch(()=>{});
+  $('fontUpload').onchange=async e=>{try{await installType(e.target.files[0],true);}catch(ex){$('fontStatus').textContent='无法加载字体 · '+ex.message;}$('fontUpload').value='';};
+  $('forgetFont').onclick=async()=>{if(personalFont)document.fonts.delete(personalFont);personalFont=null;$('typeface').value='auto';saveDisplay();$('fontStatus').textContent='已移除';await fontDB('delete').catch(()=>{$('fontStatus').textContent='本地数据清理失败';});};
+
   let initialTheme='';
   try{initialTheme=localStorage.getItem('LifeAtlas.theme')||'';}catch{}
   switchSkin(Object.hasOwn(locations,initialTheme)?initialTheme:'',true);
-  reloadWriter();applyBuddyPrefs();
+  reloadWriter();applyBuddyPrefs();applyDefaults();
 
   list();
   render();
